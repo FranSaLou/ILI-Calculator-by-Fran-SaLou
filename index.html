@@ -1,10 +1,16 @@
-```html
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PigFlow by Fran SaLou — v1.0.14</title>
+  <meta name="theme-color" id="metaThemeColor" content="#0b111a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" id="metaAppleStatusBar" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PigFlow" />
+  <link rel="manifest" id="pwaManifestLink" href="#" />
+  <link rel="apple-touch-icon" id="appleTouchIconLink" href="" />
+  <title>PigFlow by Fran SaLou — v1.0.15</title>
   <style>
     /* =========================================================================
        TOKENS DE TEMA (OSCURO POR DEFECTO Y CLARO PARA CAMPO / EXTERIORES)
@@ -31,6 +37,8 @@
       --logo-border: rgba(56, 189, 248, 0.36);
       --logo-ring: #94a3b8;
       --logo-core: #121b28;
+      --install-bg: rgba(16, 185, 129, 0.08);
+      --install-border: rgba(16, 185, 129, 0.32);
       --warn: #f59e0b;
       --notice-bg: rgba(245, 158, 11, 0.1);
       --notice-border: rgba(245, 158, 11, 0.35);
@@ -66,6 +74,8 @@
       --logo-border: rgba(2, 132, 199, 0.32);
       --logo-ring: #334155;
       --logo-core: #ffffff;
+      --install-bg: rgba(5, 150, 105, 0.08);
+      --install-border: rgba(5, 150, 105, 0.3);
       --warn: #d97706;
       --notice-bg: #fef3c7;
       --notice-border: #f59e0b;
@@ -496,6 +506,59 @@
       cursor: not-allowed;
     }
 
+    .install-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--install-bg);
+      border: 1px solid var(--install-border);
+    }
+
+    .install-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 640px;
+    }
+
+    .install-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .install-hint {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .install-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-install {
+      background: var(--accent-run);
+      color: var(--accent-run-fg);
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-install:hover {
+      filter: brightness(1.06);
+    }
+
     .results-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -631,6 +694,18 @@
         </div>
       </div>
     </header>
+
+    <!-- Asistente de instalación PWA para Android / iOS / Escritorio -->
+    <div class="install-bar" id="installBar" role="region" aria-label="Instalación de aplicación">
+      <div class="install-info">
+        <div class="install-title" id="installTitle">Instalar PigFlow en el dispositivo</div>
+        <div class="install-hint" id="installHint">Agregá PigFlow a tu pantalla de inicio para abrirlo como app.</div>
+      </div>
+      <div class="install-actions">
+        <button type="button" class="btn-install hidden" id="btnInstallApp">Instalar app</button>
+        <button type="button" class="btn-secondary" id="btnInstallGuide">Cómo instalar</button>
+      </div>
+    </div>
 
     <!-- Barra de pestañas -->
     <nav class="tab-bar" role="tablist">
@@ -898,7 +973,7 @@
 
     <footer class="app-footer">
       <span>PigFlow by Fran SaLou</span>
-      <span id="footerVersion">Versión v1.0.14</span>
+      <span id="footerVersion">Versión v1.0.15</span>
     </footer>
   </div>
 
@@ -911,12 +986,14 @@
          ======================================================================= */
       const APP_META = {
         name: "PigFlow by Fran SaLou",
-        version: "v1.0.14",
+        shortName: "PigFlow",
+        version: "v1.0.15",
         releaseDate: "2026-12-03"
       };
 
-      const STORAGE_KEY = "pigflow_fsl_state_v1_0_14";
+      const STORAGE_KEY = "pigflow_fsl_state_v1_0_15";
       const LEGACY_STORAGE_KEYS = [
+        "pigflow_fsl_state_v1_0_14",
         "pigflow_fsl_state_v1_0_13",
         "pigflow_fsl_state_v1_0_12"
       ];
@@ -1070,7 +1147,17 @@
           themeDark: "Tema: Oscuro",
           themeLight: "Tema: Claro",
           themeSwitchToLight: "Cambiar a tema claro",
-          themeSwitchToDark: "Cambiar a tema oscuro"
+          themeSwitchToDark: "Cambiar a tema oscuro",
+          installTitle: "Instalar PigFlow en el dispositivo",
+          installHintDefault: "Usá \"Instalar app\" o el menú del navegador (Agregar a pantalla principal).",
+          installHintIos: "En Safari: tocá Compartir (↑) y elegí \"Agregar a inicio\".",
+          installHintStandalone: "PigFlow ya está ejecutándose como aplicación instalada.",
+          installHintFile: "En archivos locales (file://) o vistas previas, usá el menú del navegador o serví por HTTPS (ej. GitHub Pages) para PWA completa.",
+          btnInstallApp: "Instalar app",
+          btnInstallGuide: "Cómo instalar",
+          guideAndroid: "Android (Chrome / Samsung Internet): tocá el menú ⋮ y elegí \"Instalar aplicación\" o \"Agregar a pantalla principal\".",
+          guideIos: "iPhone / iPad (Safari): tocá el botón Compartir y luego \"Agregar a inicio\".",
+          guideDesktop: "Escritorio (Chrome / Edge): usá el botón \"Instalar app\" o el ícono de instalación en la barra de direcciones."
         },
         en: {
           subtitle: "Pre-run simulation and velocity / volume calculation",
@@ -1135,7 +1222,17 @@
           themeDark: "Theme: Dark",
           themeLight: "Theme: Light",
           themeSwitchToLight: "Switch to light theme",
-          themeSwitchToDark: "Switch to dark theme"
+          themeSwitchToDark: "Switch to dark theme",
+          installTitle: "Install PigFlow on your device",
+          installHintDefault: "Tap \"Install app\" or use the browser menu (Add to Home Screen).",
+          installHintIos: "In Safari: tap Share (↑) and choose \"Add to Home Screen\".",
+          installHintStandalone: "PigFlow is already running as an installed app.",
+          installHintFile: "For local files (file://) or previews, use the browser menu or host over HTTPS (e.g. GitHub Pages) for full PWA support.",
+          btnInstallApp: "Install app",
+          btnInstallGuide: "How to install",
+          guideAndroid: "Android (Chrome / Samsung Internet): open menu ⋮ and tap \"Install app\" or \"Add to Home screen\".",
+          guideIos: "iPhone / iPad (Safari): tap Share and then \"Add to Home Screen\".",
+          guideDesktop: "Desktop (Chrome / Edge): click \"Install app\" or the install icon in the address bar."
         },
         pt: {
           subtitle: "Simulação prévia e cálculo de velocidade / volumes",
@@ -1200,7 +1297,17 @@
           themeDark: "Tema: Escuro",
           themeLight: "Tema: Claro",
           themeSwitchToLight: "Mudar para tema claro",
-          themeSwitchToDark: "Mudar para tema escuro"
+          themeSwitchToDark: "Mudar para tema escuro",
+          installTitle: "Instalar PigFlow no dispositivo",
+          installHintDefault: "Toque em \"Instalar app\" ou use o menu do navegador (Adicionar à tela inicial).",
+          installHintIos: "No Safari: toque em Compartilhar (↑) e escolha \"Adicionar à Tela de Início\".",
+          installHintStandalone: "PigFlow já está sendo executado como aplicativo instalado.",
+          installHintFile: "Em arquivos locais (file://) ou prévias, use o menu do navegador ou publique em HTTPS (ex.: GitHub Pages) para PWA completa.",
+          btnInstallApp: "Instalar app",
+          btnInstallGuide: "Como instalar",
+          guideAndroid: "Android (Chrome / Samsung Internet): abra o menu ⋮ e toque em \"Instalar aplicativo\" ou \"Adicionar à tela inicial\".",
+          guideIos: "iPhone / iPad (Safari): toque em Compartilhar e depois em \"Adicionar à Tela de Início\".",
+          guideDesktop: "Computador (Chrome / Edge): clique em \"Instalar app\" ou no ícone de instalação na barra de endereços."
         }
       };
 
@@ -1226,8 +1333,21 @@
       };
 
       let isHydrating = false;
+      let deferredInstallPrompt = null;
+      let manifestBlobUrl = null;
+      let swBlobUrl = null;
+      let pwaIconsDataUrl = { icon192: "", icon512: "" };
 
       const els = {
+        metaThemeColor: document.getElementById("metaThemeColor"),
+        metaAppleStatusBar: document.getElementById("metaAppleStatusBar"),
+        pwaManifestLink: document.getElementById("pwaManifestLink"),
+        appleTouchIconLink: document.getElementById("appleTouchIconLink"),
+        installBar: document.getElementById("installBar"),
+        installTitle: document.getElementById("installTitle"),
+        installHint: document.getElementById("installHint"),
+        btnInstallApp: document.getElementById("btnInstallApp"),
+        btnInstallGuide: document.getElementById("btnInstallGuide"),
         versionBadge: document.getElementById("versionBadge"),
         subtitleText: document.getElementById("subtitleText"),
         footerVersion: document.getElementById("footerVersion"),
@@ -1337,6 +1457,262 @@
         resTargetTransit: document.getElementById("resTargetTransit"),
         resTargetTransitSub: document.getElementById("resTargetTransitSub")
       };
+
+      /* =======================================================================
+         SOPORTE PWA: ÍCONOS DESDE CANVAS, MANIFEST BLOB Y SERVICE WORKER
+         ======================================================================= */
+      function isIosDevice() {
+        const ua = window.navigator.userAgent || "";
+        const iPadOs = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+        return /iPad|iPhone|iPod/i.test(ua) || iPadOs;
+      }
+
+      function isStandaloneDisplay() {
+        return (
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function isHttpOrHttpsContext() {
+        return window.location.protocol === "http:" || window.location.protocol === "https:";
+      }
+
+      function renderAppIconDataUrl(size) {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return "";
+
+          const isLight = state.theme === "light";
+          const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+          if (isLight) {
+            bgGrad.addColorStop(0, "#e0f2fe");
+            bgGrad.addColorStop(1, "#d1fae5");
+          } else {
+            bgGrad.addColorStop(0, "#0f172a");
+            bgGrad.addColorStop(1, "#112438");
+          }
+
+          const radius = size * 0.22;
+          ctx.beginPath();
+          ctx.moveTo(radius, 0);
+          ctx.lineTo(size - radius, 0);
+          ctx.quadraticCurveTo(size, 0, size, radius);
+          ctx.lineTo(size, size - radius);
+          ctx.quadraticCurveTo(size, size, size - radius, size);
+          ctx.lineTo(radius, size);
+          ctx.quadraticCurveTo(0, size, 0, size - radius);
+          ctx.lineTo(0, radius);
+          ctx.quadraticCurveTo(0, 0, radius, 0);
+          ctx.closePath();
+          ctx.fillStyle = bgGrad;
+          ctx.fill();
+
+          const cx = size * 0.47;
+          const cy = size * 0.5;
+          const outerR = size * 0.34;
+          const innerR = size * 0.24;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+          ctx.strokeStyle = isLight ? "#334155" : "#94a3b8";
+          ctx.lineWidth = Math.max(2, size * 0.055);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+          ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = Math.max(1.5, size * 0.035);
+          ctx.stroke();
+
+          // Líneas de flujo superiores e inferiores
+          ctx.beginPath();
+          ctx.moveTo(cx - size * 0.25, cy - size * 0.09);
+          ctx.quadraticCurveTo(cx - size * 0.08, cy - size * 0.16, cx + size * 0.06, cy - size * 0.09);
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = Math.max(1.5, size * 0.042);
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx - size * 0.25, cy + size * 0.09);
+          ctx.quadraticCurveTo(cx - size * 0.08, cy + size * 0.16, cx + size * 0.06, cy + size * 0.09);
+          ctx.strokeStyle = "#10b981";
+          ctx.stroke();
+
+          // Cuerpo geométrico del pig en verde esmeralda
+          const pigW = size * 0.34;
+          const pigH = size * 0.24;
+          const pigX = cx - size * 0.09;
+          const pigY = cy - pigH / 2;
+          const pigR = pigH / 2;
+
+          ctx.beginPath();
+          ctx.roundRect(pigX, pigY, pigW, pigH, pigR);
+          ctx.fillStyle = "#10b981";
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = Math.max(1.5, size * 0.032);
+          ctx.stroke();
+
+          // Detalles frontales del pig y flecha de flujo
+          ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
+          ctx.beginPath();
+          ctx.arc(pigX + pigW * 0.74, cy - pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
+          ctx.arc(pigX + pigW * 0.74, cy + pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
+          ctx.fill();
+
+          const arrowX = size * 0.75;
+          ctx.beginPath();
+          ctx.moveTo(arrowX, cy - size * 0.07);
+          ctx.lineTo(arrowX + size * 0.085, cy);
+          ctx.lineTo(arrowX, cy + size * 0.07);
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = Math.max(1.8, size * 0.045);
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.stroke();
+
+          return canvas.toDataURL("image/png");
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function registerDynamicManifest() {
+        try {
+          pwaIconsDataUrl.icon192 = renderAppIconDataUrl(192);
+          pwaIconsDataUrl.icon512 = renderAppIconDataUrl(512);
+
+          if (pwaIconsDataUrl.icon192 && els.appleTouchIconLink) {
+            els.appleTouchIconLink.href = pwaIconsDataUrl.icon192;
+          }
+
+          const icons = [];
+          if (pwaIconsDataUrl.icon192) {
+            icons.push({
+              src: pwaIconsDataUrl.icon192,
+              sizes: "192x192",
+              type: "image/png",
+              purpose: "any maskable"
+            });
+          }
+          if (pwaIconsDataUrl.icon512) {
+            icons.push({
+              src: pwaIconsDataUrl.icon512,
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any maskable"
+            });
+          }
+
+          const bgColor = state.theme === "light" ? "#f1f5f9" : "#0b111a";
+          const themeColor = state.theme === "light" ? "#0284c7" : "#0b111a";
+
+          const manifestObj = {
+            name: `${APP_META.name} — ${APP_META.version}`,
+            short_name: APP_META.shortName,
+            description: I18N[state.lang].subtitle,
+            start_url: isHttpOrHttpsContext() ? window.location.href : "./",
+            scope: isHttpOrHttpsContext() ? new URL("./", window.location.href).href : "./",
+            display: "standalone",
+            orientation: "any",
+            background_color: bgColor,
+            theme_color: themeColor,
+            icons
+          };
+
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const nextUrl = URL.createObjectURL(blob);
+          if (manifestBlobUrl) {
+            URL.revokeObjectURL(manifestBlobUrl);
+          }
+          manifestBlobUrl = nextUrl;
+          if (els.pwaManifestLink) {
+            els.pwaManifestLink.href = manifestBlobUrl;
+          }
+        } catch (e) {
+          // Evitar fallos en entornos restringidos
+        }
+      }
+
+      function registerSafeServiceWorker() {
+        if (!isHttpOrHttpsContext() || !("serviceWorker" in navigator)) return;
+        try {
+          const swCode = `
+            const CACHE_NAME = "pigflow-fsl-cache-v1_0_15";
+            self.addEventListener("install", (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener("activate", (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                ).then(() => self.clients.claim())
+              );
+            });
+            self.addEventListener("fetch", (event) => {
+              if (event.request.method !== "GET") return;
+              const url = new URL(event.request.url);
+              if (url.origin !== self.location.origin) return;
+              event.respondWith(
+                caches.match(event.request).then((cached) => {
+                  const networkFetch = fetch(event.request)
+                    .then((response) => {
+                      if (response && response.status === 200) {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+                      }
+                      return response;
+                    })
+                    .catch(() => cached);
+                  return cached || networkFetch;
+                })
+              );
+            });
+          `;
+          const blob = new Blob([swCode], { type: "application/javascript" });
+          swBlobUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swBlobUrl).catch(() => {});
+        } catch (e) {
+          // Ignorar si el origen o el entorno bloquea Service Workers desde Blob
+        }
+      }
+
+      function updateInstallHelperUi() {
+        const t = I18N[state.lang];
+        if (!els.installBar) return;
+
+        els.installTitle.textContent = t.installTitle;
+        els.btnInstallApp.textContent = t.btnInstallApp;
+        els.btnInstallGuide.textContent = t.btnInstallGuide;
+
+        if (isStandaloneDisplay()) {
+          els.btnInstallApp.classList.add("hidden");
+          els.installHint.textContent = t.installHintStandalone;
+          return;
+        }
+
+        if (deferredInstallPrompt) {
+          els.btnInstallApp.classList.remove("hidden");
+          els.installHint.textContent = t.installHintDefault;
+          return;
+        }
+
+        els.btnInstallApp.classList.add("hidden");
+        if (isIosDevice()) {
+          els.installHint.textContent = t.installHintIos;
+        } else if (!isHttpOrHttpsContext()) {
+          els.installHint.textContent = t.installHintFile;
+        } else {
+          els.installHint.textContent = t.installHintDefault;
+        }
+      }
 
       /* =======================================================================
          UTILIDADES NUMÉRICAS Y CONVERSIONES DE UNIDADES
@@ -1636,14 +2012,26 @@
       function applyTheme(theme) {
         state.theme = theme === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", state.theme);
-        const t = I18N[state.lang];
         const isLight = state.theme === "light";
+
+        if (els.metaThemeColor) {
+          els.metaThemeColor.setAttribute("content", isLight ? "#0284c7" : "#0b111a");
+        }
+        if (els.metaAppleStatusBar) {
+          els.metaAppleStatusBar.setAttribute("content", isLight ? "default" : "black-translucent");
+        }
+
+        const t = I18N[state.lang];
         els.themeBtnLabel.textContent = isLight ? t.themeLight : t.themeDark;
         const actionHint = isLight ? t.themeSwitchToDark : t.themeSwitchToLight;
         els.btnThemeToggle.setAttribute("aria-label", actionHint);
         els.btnThemeToggle.setAttribute("title", actionHint);
         els.iconSun.classList.toggle("hidden", isLight);
         els.iconMoon.classList.toggle("hidden", !isLight);
+
+        if (!isHydrating) {
+          registerDynamicManifest();
+        }
       }
 
       function updateModeTexts() {
@@ -1724,6 +2112,10 @@
 
         applyTheme(state.theme);
         updateModeTexts();
+        updateInstallHelperUi();
+        if (!isHydrating) {
+          registerDynamicManifest();
+        }
       }
 
       function applyModeState(newMode) {
@@ -2106,6 +2498,44 @@
           applyTheme(state.theme === "dark" ? "light" : "dark");
           saveState();
         });
+
+        window.addEventListener("beforeinstallprompt", (event) => {
+          event.preventDefault();
+          deferredInstallPrompt = event;
+          updateInstallHelperUi();
+        });
+
+        window.addEventListener("appinstalled", () => {
+          deferredInstallPrompt = null;
+          updateInstallHelperUi();
+        });
+
+        els.btnInstallApp.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) {
+            updateInstallHelperUi();
+            return;
+          }
+          try {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+          } catch (e) {
+            // Ignorar si el usuario cierra o cancela el diálogo
+          } finally {
+            deferredInstallPrompt = null;
+            updateInstallHelperUi();
+          }
+        });
+
+        els.btnInstallGuide.addEventListener("click", () => {
+          const t = I18N[state.lang];
+          if (isIosDevice()) {
+            els.installHint.textContent = t.guideIos;
+          } else if (/Android/i.test(window.navigator.userAgent || "")) {
+            els.installHint.textContent = t.guideAndroid;
+          } else {
+            els.installHint.textContent = t.guideDesktop;
+          }
+        });
       }
 
       /* =======================================================================
@@ -2121,6 +2551,9 @@
         } finally {
           isHydrating = false;
         }
+        registerDynamicManifest();
+        registerSafeServiceWorker();
+        updateInstallHelperUi();
         bindEvents();
         renderCalculation();
         saveState();
@@ -2135,4 +2568,3 @@
   </script>
 </body>
 </html>
-```
