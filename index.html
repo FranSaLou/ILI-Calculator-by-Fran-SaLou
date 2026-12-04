@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="PigFlow" />
   <link rel="manifest" id="pwaManifestLink" href="#" />
   <link rel="apple-touch-icon" id="appleTouchIconLink" href="" />
-  <title>PigFlow by Fran SaLou — v1.0.20</title>
+  <title>PigFlow by Fran SaLou — v1.0.21</title>
   <style>
     /* =========================================================================
        TOKENS DE TEMA (OSCURO POR DEFECTO Y CLARO PARA CAMPO / EXTERIORES)
@@ -132,9 +132,9 @@
     }
 
     .app-icon-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
       background: var(--logo-bg);
       border: 1px solid var(--logo-border);
       display: inline-flex;
@@ -145,8 +145,8 @@
     }
 
     .app-icon-svg {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       display: block;
     }
 
@@ -882,25 +882,38 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Encabezado principal con emblema SVG, versión, tema e idioma -->
+    <!-- Encabezado principal con emblema SVG (pig dentro de ducto), versión, tema e idioma -->
     <header class="top-header">
       <div class="brand-lockup">
         <div class="app-icon-badge" aria-hidden="true">
-          <svg class="app-icon-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="19" cy="20" r="13.5" stroke="var(--logo-ring)" stroke-width="2.4" />
-            <circle cx="19" cy="20" r="9.6" fill="var(--logo-core)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="44 10" />
-            <path d="M8.5 16.5C12.5 14 16.5 14 20.5 16.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M8.5 23.5C12.5 26 16.5 26 20.5 23.5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" />
-            <rect x="14.5" y="15.2" width="13.5" height="9.6" rx="4.8" fill="#10b981" stroke="#38bdf8" stroke-width="1.4" />
-            <circle cx="24.4" cy="18.6" r="1.15" fill="var(--logo-core)" />
-            <circle cx="24.4" cy="21.4" r="1.15" fill="var(--logo-core)" />
-            <path d="M29.8 17.4L33.2 20L29.8 22.6" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <svg class="app-icon-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ducto horizontal en corte -->
+            <rect x="3" y="9" width="38" height="4.2" rx="2.1" fill="var(--logo-ring)" />
+            <rect x="3" y="30.8" width="38" height="4.2" rx="2.1" fill="var(--logo-ring)" />
+            <rect x="4" y="13.2" width="36" height="17.6" fill="var(--logo-core)" fill-opacity="0.72" />
+            <!-- Líneas de flujo dentro del ducto -->
+            <path d="M7.5 17.5H12.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M6.5 22H11.5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M7.5 26.5H12.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M31.5 18.5H36.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M31.5 25.5H36.5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Cuerpo del Pig -->
+            <rect x="14.5" y="17.6" width="14.5" height="8.8" rx="4.4" fill="#10b981" stroke="#38bdf8" stroke-width="1.35" />
+            <!-- Copas / discos de arrastre y sellado -->
+            <path d="M16.2 14.5C14.2 17.2 14.2 26.8 16.2 29.5" stroke="#38bdf8" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M20.2 14.8C18.4 17.4 18.4 26.6 20.2 29.2" stroke="#10b981" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M27.3 15.2C25.6 17.6 25.6 26.4 27.3 28.8" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" />
+            <!-- Nariz / puertos del pig -->
+            <circle cx="26.4" cy="20.6" r="1.05" fill="var(--logo-core)" />
+            <circle cx="26.4" cy="23.4" r="1.05" fill="var(--logo-core)" />
+            <!-- Flecha de avance -->
+            <path d="M34.2 19.6L37.4 22L34.2 24.4" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
         <div>
           <div class="brand-row">
             <div class="brand-title">PigFlow <span class="brand-by">by Fran SaLou</span></div>
-            <span class="version-pill" id="versionBadge">v1.0.20</span>
+            <span class="version-pill" id="versionBadge">v1.0.21</span>
           </div>
           <div class="brand-sub" id="subtitleText">Simulación previa y cálculo de velocidad / volúmenes</div>
         </div>
@@ -1257,7 +1270,7 @@
 
     <footer class="app-footer">
       <span>PigFlow by Fran SaLou</span>
-      <span id="footerVersion">Versión v1.0.20</span>
+      <span id="footerVersion">Versión v1.0.21</span>
     </footer>
   </div>
 
@@ -1271,12 +1284,13 @@
       const APP_META = {
         name: "PigFlow by Fran SaLou",
         shortName: "PigFlow",
-        version: "v1.0.20",
+        version: "v1.0.21",
         releaseDate: "2026-12-04"
       };
 
-      const STORAGE_KEY = "pigflow_fsl_state_v1_0_20";
+      const STORAGE_KEY = "pigflow_fsl_state_v1_0_21";
       const LEGACY_STORAGE_KEYS = [
+        "pigflow_fsl_state_v1_0_20",
         "pigflow_fsl_state_v1_0_19",
         "pigflow_fsl_state_v1_0_15",
         "pigflow_fsl_state_v1_0_14",
@@ -1872,7 +1886,7 @@
       };
 
       /* =======================================================================
-         SOPORTE PWA: ÍCONOS DESDE CANVAS, MANIFEST BLOB Y SERVICE WORKER
+         SOPORTE PWA: ÍCONOS DESDE CANVAS (PIG DENTRO DE DUCTO), MANIFEST Y SW
          ======================================================================= */
       function isIosDevice() {
         const ua = window.navigator.userAgent || "";
@@ -1924,67 +1938,91 @@
           ctx.fillStyle = bgGrad;
           ctx.fill();
 
-          const cx = size * 0.47;
-          const cy = size * 0.5;
-          const outerR = size * 0.34;
-          const innerR = size * 0.24;
+          const pipeX = size * 0.08;
+          const pipeW = size * 0.84;
+          const topWallY = size * 0.22;
+          const botWallY = size * 0.72;
+          const wallH = Math.max(2, size * 0.065);
+          const boreTop = topWallY + wallH;
+          const boreBot = botWallY;
+          const midY = (boreTop + boreBot) / 2;
 
-          ctx.beginPath();
-          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-          ctx.strokeStyle = isLight ? "#334155" : "#94a3b8";
-          ctx.lineWidth = Math.max(2, size * 0.055);
-          ctx.stroke();
+          // Interior del ducto
+          ctx.fillStyle = isLight ? "rgba(255, 255, 255, 0.75)" : "rgba(18, 27, 40, 0.72)";
+          ctx.fillRect(pipeX + size * 0.02, boreTop, pipeW - size * 0.04, boreBot - boreTop);
 
+          // Paredes superior e inferior del ducto
+          ctx.fillStyle = isLight ? "#334155" : "#94a3b8";
           ctx.beginPath();
-          ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
+          ctx.roundRect(pipeX, topWallY, pipeW, wallH, wallH / 2);
+          ctx.roundRect(pipeX, botWallY, pipeW, wallH, wallH / 2);
           ctx.fill();
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.5, size * 0.035);
-          ctx.stroke();
 
-          ctx.beginPath();
-          ctx.moveTo(cx - size * 0.25, cy - size * 0.09);
-          ctx.quadraticCurveTo(cx - size * 0.08, cy - size * 0.16, cx + size * 0.06, cy - size * 0.09);
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.5, size * 0.042);
+          // Líneas de flujo
           ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(1.5, size * 0.036);
+          ctx.strokeStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.moveTo(size * 0.14, midY - size * 0.09);
+          ctx.lineTo(size * 0.25, midY - size * 0.09);
+          ctx.moveTo(size * 0.72, midY - size * 0.07);
+          ctx.lineTo(size * 0.82, midY - size * 0.07);
           ctx.stroke();
 
-          ctx.beginPath();
-          ctx.moveTo(cx - size * 0.25, cy + size * 0.09);
-          ctx.quadraticCurveTo(cx - size * 0.08, cy + size * 0.16, cx + size * 0.06, cy + size * 0.09);
           ctx.strokeStyle = "#10b981";
+          ctx.beginPath();
+          ctx.moveTo(size * 0.12, midY);
+          ctx.lineTo(size * 0.23, midY);
+          ctx.moveTo(size * 0.72, midY + size * 0.07);
+          ctx.lineTo(size * 0.82, midY + size * 0.07);
           ctx.stroke();
 
+          // Cuerpo del pig dentro del ducto
           const pigW = size * 0.34;
-          const pigH = size * 0.24;
-          const pigX = cx - size * 0.09;
-          const pigY = cy - pigH / 2;
-          const pigR = pigH / 2;
+          const pigH = size * 0.19;
+          const pigX = size * 0.34;
+          const pigY = midY - pigH / 2;
 
           ctx.beginPath();
-          ctx.roundRect(pigX, pigY, pigW, pigH, pigR);
+          ctx.roundRect(pigX, pigY, pigW, pigH, pigH / 2);
           ctx.fillStyle = "#10b981";
           ctx.fill();
           ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.5, size * 0.032);
+          ctx.lineWidth = Math.max(1.5, size * 0.03);
           ctx.stroke();
 
+          // Copas / sellos del pig
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = Math.max(1.6, size * 0.042);
+          ctx.beginPath();
+          ctx.arc(pigX + size * 0.02, midY, size * 0.16, -0.75, 0.75);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#10b981";
+          ctx.beginPath();
+          ctx.arc(pigX + size * 0.11, midY, size * 0.15, -0.75, 0.75);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(pigX + pigW - size * 0.03, midY, size * 0.14, -0.7, 0.7);
+          ctx.stroke();
+
+          // Puertos frontales del pig
           ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
           ctx.beginPath();
-          ctx.arc(pigX + pigW * 0.74, cy - pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
-          ctx.arc(pigX + pigW * 0.74, cy + pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
+          ctx.arc(pigX + pigW * 0.78, midY - pigH * 0.19, Math.max(1.2, size * 0.022), 0, Math.PI * 2);
+          ctx.arc(pigX + pigW * 0.78, midY + pigH * 0.19, Math.max(1.2, size * 0.022), 0, Math.PI * 2);
           ctx.fill();
 
-          const arrowX = size * 0.75;
+          // Flecha de dirección a la derecha
+          const arrowX = size * 0.78;
           ctx.beginPath();
-          ctx.moveTo(arrowX, cy - size * 0.07);
-          ctx.lineTo(arrowX + size * 0.085, cy);
-          ctx.lineTo(arrowX, cy + size * 0.07);
+          ctx.moveTo(arrowX, midY - size * 0.055);
+          ctx.lineTo(arrowX + size * 0.075, midY);
+          ctx.lineTo(arrowX, midY + size * 0.055);
           ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.8, size * 0.045);
-          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(1.8, size * 0.042);
           ctx.lineJoin = "round";
           ctx.stroke();
 
@@ -2055,7 +2093,7 @@
         if (!isHttpOrHttpsContext() || !("serviceWorker" in navigator)) return;
         try {
           const swCode = `
-            const CACHE_NAME = "pigflow-fsl-cache-v1_0_20";
+            const CACHE_NAME = "pigflow-fsl-cache-v1_0_21";
             self.addEventListener("install", (event) => {
               self.skipWaiting();
             });
@@ -2455,7 +2493,6 @@
           const grid = document.createElement("div");
           grid.className = "lateral-grid";
 
-          // 1. Nombre / Referencia
           const fName = document.createElement("div");
           fName.className = "lateral-field";
           const lName = document.createElement("label");
@@ -2467,7 +2504,6 @@
           fName.appendChild(lName);
           fName.appendChild(iName);
 
-          // 2. Tipo de movimiento
           const fKind = document.createElement("div");
           fKind.className = "lateral-field";
           const lKind = document.createElement("label");
@@ -2486,7 +2522,6 @@
           fKind.appendChild(lKind);
           fKind.appendChild(sKind);
 
-          // 3. Caudal del lateral
           const fFlow = document.createElement("div");
           fFlow.className = "lateral-field";
           const lFlow = document.createElement("label");
@@ -2500,7 +2535,6 @@
           fFlow.appendChild(lFlow);
           fFlow.appendChild(iFlow);
 
-          // 4. Unidad de caudal
           const fUnit = document.createElement("div");
           fUnit.className = "lateral-field";
           const lUnit = document.createElement("label");
@@ -2519,7 +2553,6 @@
           fUnit.appendChild(lUnit);
           fUnit.appendChild(sUnit);
 
-          // 5. Posición en el ducto (0.00 a 1.00)
           const fPos = document.createElement("div");
           fPos.className = "lateral-field";
           const lPos = document.createElement("label");
@@ -2544,7 +2577,6 @@
           card.appendChild(grid);
           els.lateralItemsList.appendChild(card);
 
-          // Eventos por tarjeta
           chkActive.addEventListener("change", () => {
             item.enabled = chkActive.checked;
             updateAndPersist();
@@ -2900,7 +2932,6 @@
           const toX = (posNorm) => padL + posNorm * plotW;
           const toY = (val) => padT + plotH - ((val - yMin) / ySpan) * plotH;
 
-          // Grilla horizontal y etiquetas Y
           ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
           ctx.textAlign = "right";
           ctx.textBaseline = "middle";
@@ -2920,7 +2951,6 @@
             ctx.fillText(yVal.toFixed(metricKey === "vel" ? 2 : 1), padL - 7, yPx);
           }
 
-          // Etiquetas de distancia en X
           ctx.textAlign = "center";
           ctx.textBaseline = "top";
           const totalKm = lastChartModel.lengthKm;
@@ -2930,7 +2960,6 @@
             ctx.fillText(`${(pos * totalKm).toFixed(1)} km`, xPx, padT + plotH + 6);
           });
 
-          // Marcadores verticales de laterales activos
           lastChartModel.activeLaterals.forEach((lat) => {
             const lx = toX(lat.position);
             ctx.save();
@@ -2944,7 +2973,6 @@
             ctx.restore();
           });
 
-          // Línea de velocidad objetivo si aplica
           if (metricKey === "vel" && lastChartModel.targetVelMs > 0) {
             const ty = toY(lastChartModel.targetVelMs);
             if (ty >= padT && ty <= padT + plotH) {
@@ -2960,7 +2988,6 @@
             }
           }
 
-          // Curva base (punteada)
           ctx.save();
           ctx.setLineDash([5, 4]);
           ctx.strokeStyle = baseLineColor;
@@ -2975,7 +3002,6 @@
           ctx.stroke();
           ctx.restore();
 
-          // Curva simulada (continua)
           ctx.strokeStyle = simLineColor;
           ctx.lineWidth = 2.5;
           ctx.beginPath();
@@ -2987,7 +3013,6 @@
           });
           ctx.stroke();
 
-          // Cursor interactivo si el usuario pasa dedo o mouse
           if (chartHoverNormPos !== null && Number.isFinite(chartHoverNormPos)) {
             const clamped = Math.min(1, Math.max(0, chartHoverNormPos));
             const idx = Math.min(points.length - 1, Math.round(clamped * (points.length - 1)));
@@ -3101,7 +3126,6 @@
         const tKelvin = Math.max(1, toKelvin(parseNum(els.volTemp.value, 0), els.volTempUnit.value));
         const zFactor = Math.min(1.5, Math.max(0.2, parseNum(els.volGasZ.value, 0.9)));
 
-        // Calcular laterales activos si el módulo está activado
         const moduleOn = Boolean(els.lateralModuleEnabled.checked);
         const activeLaterals = moduleOn
           ? state.calcDraft.laterals
@@ -3146,7 +3170,6 @@
         const velKmh = velMs * 3.6;
         const velBaseMs = (qActualBaseM3h / 3600) / areaM2;
 
-        // Tránsito considerando tramos de laterales activos si hay longitud > 0
         let transitHours = 0;
         if (lengthMeters > 0) {
           const sortedLats = activeLaterals
@@ -3203,7 +3226,6 @@
         els.resTargetTransit.textContent = targetTransitFmt.main;
         els.resTargetTransitSub.textContent = targetTransitFmt.sub.split(" · ")[0];
 
-        // Preparar modelo para gráfico en canvas
         const steps = 60;
         const points = [];
         for (let s = 0; s <= steps; s += 1) {
@@ -3402,7 +3424,6 @@
           updateAndPersist();
         });
 
-        // Aportes y derivaciones
         els.lateralModuleEnabled.addEventListener("change", () => {
           state.calcDraft.lateralsEnabled = Boolean(els.lateralModuleEnabled.checked);
           syncLateralModuleVisibility();
@@ -3442,7 +3463,6 @@
           updateAndPersist();
         });
 
-        // Selector de métrica del gráfico
         [els.btnMetricVel, els.btnMetricFlow, els.btnMetricPressure].forEach((btn) => {
           btn.addEventListener("click", () => {
             state.chartMetric = btn.dataset.metric;
@@ -3454,7 +3474,6 @@
           });
         });
 
-        // Inspección interactiva en canvas (mouse y touch)
         const updateCanvasPointer = (clientX) => {
           const rect = els.profileCanvas.getBoundingClientRect();
           const padL = 54;
