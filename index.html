@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="PigFlow" />
   <link rel="manifest" id="pwaManifestLink" href="#" />
   <link rel="apple-touch-icon" id="appleTouchIconLink" href="" />
-  <title>PigFlow by Fran SaLou — v1.0.15</title>
+  <title>PigFlow by Fran SaLou — v1.0.20</title>
   <style>
     /* =========================================================================
        TOKENS DE TEMA (OSCURO POR DEFECTO Y CLARO PARA CAMPO / EXTERIORES)
@@ -506,6 +506,239 @@
       cursor: not-allowed;
     }
 
+    /* =========================================================================
+       APORTES / DERIVACIONES Y GRÁFICO DE COMPORTAMIENTO
+       ========================================================================= */
+    .lateral-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lateral-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--accent-run);
+      cursor: pointer;
+    }
+
+    .lateral-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .btn-mini {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover:not(:disabled) {
+      border-color: var(--accent-calc);
+      color: var(--accent-calc);
+    }
+
+    .btn-mini:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .lateral-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lateral-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+    }
+
+    .lateral-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .lateral-card-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-add {
+      background: var(--accent-run-bg);
+      color: var(--accent-run);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-sub {
+      background: var(--warn-geom-bg);
+      color: var(--warn-geom-text);
+      border: 1px solid var(--warn-geom-border);
+    }
+
+    .lateral-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px;
+      align-items: end;
+    }
+
+    .lateral-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lateral-field label {
+      margin-bottom: 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .lateral-field input,
+    .lateral-field select {
+      width: 100%;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .btn-del {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-del:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: var(--warn-geom-bg);
+    }
+
+    .btn-del:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .lateral-summary {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-main);
+    }
+
+    .chart-card {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chart-metric-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .metric-btn {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .metric-btn.active {
+      background: var(--accent-calc-bg);
+      color: var(--accent-calc);
+      border-color: var(--accent-calc);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+    }
+
+    #profileCanvas {
+      display: block;
+      width: 100%;
+      height: 240px;
+      touch-action: pan-y;
+    }
+
+    .chart-readout {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .install-bar {
       display: flex;
       flex-wrap: wrap;
@@ -654,13 +887,10 @@
       <div class="brand-lockup">
         <div class="app-icon-badge" aria-hidden="true">
           <svg class="app-icon-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Sección transversal de ducto -->
             <circle cx="19" cy="20" r="13.5" stroke="var(--logo-ring)" stroke-width="2.4" />
             <circle cx="19" cy="20" r="9.6" fill="var(--logo-core)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="44 10" />
-            <!-- Líneas curvas de flujo hidráulico -->
             <path d="M8.5 16.5C12.5 14 16.5 14 20.5 16.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
             <path d="M8.5 23.5C12.5 26 16.5 26 20.5 23.5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Motivo geométrico estilizado de pig / hocico en esmeralda y celeste -->
             <rect x="14.5" y="15.2" width="13.5" height="9.6" rx="4.8" fill="#10b981" stroke="#38bdf8" stroke-width="1.4" />
             <circle cx="24.4" cy="18.6" r="1.15" fill="var(--logo-core)" />
             <circle cx="24.4" cy="21.4" r="1.15" fill="var(--logo-core)" />
@@ -670,7 +900,7 @@
         <div>
           <div class="brand-row">
             <div class="brand-title">PigFlow <span class="brand-by">by Fran SaLou</span></div>
-            <span class="version-pill" id="versionBadge">v1.0.14</span>
+            <span class="version-pill" id="versionBadge">v1.0.20</span>
           </div>
           <div class="brand-sub" id="subtitleText">Simulación previa y cálculo de velocidad / volúmenes</div>
         </div>
@@ -854,7 +1084,7 @@
           <div class="pipe-summary" id="pipeGeomSummary">NPS 14" | OD: 355.60 mm (14.000") | WT: 7.92 mm | ID: 339.76 mm</div>
         </div>
 
-        <!-- Tarjeta Parámetros de Proceso -->
+        <!-- Tarjeta Parámetros de Proceso + Aportes/Derivaciones -->
         <div class="card">
           <div class="card-title">
             <span id="cardSimTitle">Parámetros de Simulación / Consulta</span>
@@ -898,6 +1128,41 @@
               </select>
             </div>
           </div>
+
+          <!-- Módulo activable de Aportes y Derivaciones -->
+          <div class="lateral-box">
+            <div class="lateral-header">
+              <label class="toggle-pill" for="lateralModuleEnabled">
+                <input type="checkbox" id="lateralModuleEnabled" />
+                <span id="lblLateralModule">Aportes y derivaciones (ductos laterales)</span>
+              </label>
+            </div>
+
+            <div id="lateralModuleBody" class="hidden">
+              <div class="lateral-controls">
+                <button type="button" class="btn-mini" id="btnAddAporte">+ Aporte</button>
+                <button type="button" class="btn-mini" id="btnAddDerivacion">- Derivación</button>
+              </div>
+
+              <div class="lateral-list" id="lateralItemsList"></div>
+
+              <div class="field-row" style="margin-top:10px;">
+                <label for="pressureCouplingMode" id="lblPressureCoupling">Efecto del caudal neto en presión del ducto</label>
+                <div class="input-group">
+                  <select id="pressureCouplingMode" style="flex:1;">
+                    <option value="none" id="optCouplingNone">Sin ajuste extra de presión</option>
+                    <option value="dp_bar" id="optCouplingDp">Ajuste directo ΔP (bar)</option>
+                    <option value="flow_exp" selected id="optCouplingExp">Relación por caudal (Q_net/Q_base)^n</option>
+                  </select>
+                  <input type="number" id="pressureCouplingParam" step="0.05" value="0.25" style="max-width:110px;" aria-label="Parámetro de acoplamiento de presión" />
+                </div>
+              </div>
+
+              <div class="lateral-summary" id="lateralSummaryBox">
+                Q neto: -- m³/h · P ajustada: -- bar
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -932,6 +1197,25 @@
 
         <div class="notice-box" id="formulaNote">
           Nota: En gas se aplica conversión de condiciones estándar (1.01325 bara, 15 °C / 288.15 K) a presión absoluta real (P_abs = P_man + 1.01325 bar si es manométrica) con factor Z. Con nominal (4"–46") se calcula ID = OD - 2·WT; en Manual el valor ingresado es ID directo.
+        </div>
+      </div>
+
+      <!-- Gráfico de comportamiento a lo largo del ducto -->
+      <div class="chart-card">
+        <div class="chart-toolbar">
+          <div class="card-title" id="cardChartTitle" style="margin-bottom:0;">Comportamiento del Producto a lo Largo del Ducto</div>
+          <div class="chart-metric-group" role="group" aria-label="Variable del gráfico">
+            <button type="button" class="metric-btn active" data-metric="vel" id="btnMetricVel">Velocidad (m/s)</button>
+            <button type="button" class="metric-btn" data-metric="flow" id="btnMetricFlow">Caudal (m³/h)</button>
+            <button type="button" class="metric-btn" data-metric="pressure" id="btnMetricPressure">Presión (bar)</button>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="profileCanvas" width="880" height="240"></canvas>
+        </div>
+        <div class="chart-readout">
+          <span id="chartCursorReadout">Deslizá o pasá el cursor sobre el gráfico para inspeccionar por tramo.</span>
+          <span id="chartLegendReadout">Base (punteada) vs. Simulación (continua)</span>
         </div>
       </div>
 
@@ -973,7 +1257,7 @@
 
     <footer class="app-footer">
       <span>PigFlow by Fran SaLou</span>
-      <span id="footerVersion">Versión v1.0.15</span>
+      <span id="footerVersion">Versión v1.0.20</span>
     </footer>
   </div>
 
@@ -987,12 +1271,14 @@
       const APP_META = {
         name: "PigFlow by Fran SaLou",
         shortName: "PigFlow",
-        version: "v1.0.15",
-        releaseDate: "2026-12-03"
+        version: "v1.0.20",
+        releaseDate: "2026-12-04"
       };
 
-      const STORAGE_KEY = "pigflow_fsl_state_v1_0_15";
+      const STORAGE_KEY = "pigflow_fsl_state_v1_0_20";
       const LEGACY_STORAGE_KEYS = [
+        "pigflow_fsl_state_v1_0_19",
+        "pigflow_fsl_state_v1_0_15",
         "pigflow_fsl_state_v1_0_14",
         "pigflow_fsl_state_v1_0_13",
         "pigflow_fsl_state_v1_0_12"
@@ -1000,7 +1286,6 @@
       const STD_PRESSURE_BAR = 1.01325;
       const STD_TEMP_K = 288.15;
 
-      // Tabla normalizada NPS / API 5L / ASME B36.10M (4" a 46") con OD estándar en mm y pulgadas
       const PIPE_STANDARDS = [
         { nps: 4, odIn: 4.500, odMm: 114.30 },
         { nps: 5, odIn: 5.563, odMm: 141.30 },
@@ -1049,6 +1334,19 @@
         return PIPE_STANDARDS_MAP.get(14);
       }
 
+      function createLateralItem(kind, index) {
+        const isAdd = kind !== "sub";
+        return {
+          id: "lat_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+          name: (isAdd ? "Aporte " : "Derivación ") + index,
+          kind: isAdd ? "add" : "sub",
+          flow: isAdd ? 10000 : 8000,
+          flowUnit: "m3h",
+          position: 0.5,
+          enabled: true
+        };
+      }
+
       const DEFAULT_RUN = {
         nominalIn: 14,
         wtMm: 7.92,
@@ -1080,7 +1378,30 @@
         temp: 18.0,
         tempUnit: "C",
         targetVel: 4.0,
-        targetVelUnit: "ms"
+        targetVelUnit: "ms",
+        lateralsEnabled: false,
+        pressureCouplingMode: "flow_exp",
+        pressureCouplingParam: 0.25,
+        laterals: [
+          {
+            id: "lat_default_add",
+            name: "Aporte 1",
+            kind: "add",
+            flow: 12000,
+            flowUnit: "m3h",
+            position: 0.4,
+            enabled: true
+          },
+          {
+            id: "lat_default_sub",
+            name: "Derivación 1",
+            kind: "sub",
+            flow: 7000,
+            flowUnit: "m3h",
+            position: 0.75,
+            enabled: true
+          }
+        ]
       };
 
       const I18N = {
@@ -1126,7 +1447,29 @@
           lblVolPressure: "Presión",
           lblVolFlow: "Caudal",
           lblVolTemp: "Temperatura",
+          lblLateralModule: "Aportes y derivaciones (ductos laterales)",
+          btnAddAporte: "+ Aporte",
+          btnAddDerivacion: "- Derivación",
+          lblLateralName: "Nombre / Referencia",
+          lblLateralKind: "Tipo de movimiento",
+          optLateralAdd: "Suma caudal (+ Aporte)",
+          optLateralSub: "Resta caudal (- Derivación)",
+          lblLateralFlow: "Caudal del lateral",
+          lblLateralUnit: "Unidad",
+          lblLateralPos: "Posición ducto (0.00–1.00)",
+          lblLateralActive: "Ítem activo",
+          btnDeleteItem: "Eliminar",
+          lblPressureCoupling: "Efecto del caudal neto en presión del ducto",
+          optCouplingNone: "Sin ajuste extra de presión",
+          optCouplingDp: "Ajuste directo ΔP (bar)",
+          optCouplingExp: "Relación por caudal (Q_net/Q_base)^n",
           cardResultsTitle: "Parámetros Resultantes (Vista Previa)",
+          cardChartTitle: "Comportamiento del Producto a lo Largo del Ducto",
+          btnMetricVel: "Velocidad (m/s)",
+          btnMetricFlow: "Caudal (m³/h)",
+          btnMetricPressure: "Presión (bar)",
+          chartHint: "Deslizá o pasá el cursor sobre el gráfico para inspeccionar por tramo.",
+          chartLegend: "Base (punteada) vs. Simulación (continua)",
           cardTargetTitle: "Cálculo Inverso — Caudal para Velocidad Objetivo",
           lblTargetVel: "Velocidad deseada",
           kpiReqActualLabel: "Caudal operativo requerido",
@@ -1141,7 +1484,7 @@
           daysLabel: "Días",
           invalidGeomWarn: "Advertencia: 2·WT ≥ OD (diámetro interno inválido)",
           invalidPressWarn: "Presión absoluta ≤ 0 bar",
-          formulaNote: "Nota: En gas se aplica conversión de condiciones estándar (1.01325 bara, 15 °C / 288.15 K) a presión absoluta real (P_abs = P_man + 1.01325 bar si es manométrica) con factor Z. Los diámetros nominales NPS (4\"–46\") usan OD estándar API 5L / ASME B36.10M (ID = OD - 2·WT); en Manual el valor ingresado es ID directo.",
+          formulaNote: "Nota: En gas se aplica conversión de condiciones estándar (1.01325 bara, 15 °C / 288.15 K) a presión absoluta real (P_abs = P_man + 1.01325 bar si es manométrica) con factor Z. Con nominal (4\"–46\") se calcula ID = OD - 2·WT; en Manual el valor ingresado es ID directo.",
           footerLabel: "Versión",
           optManual: "Manual",
           themeDark: "Tema: Oscuro",
@@ -1201,7 +1544,29 @@
           lblVolPressure: "Pressure",
           lblVolFlow: "Flow rate",
           lblVolTemp: "Temperature",
+          lblLateralModule: "Inflows & take-offs (lateral lines)",
+          btnAddAporte: "+ Inflow",
+          btnAddDerivacion: "- Take-off",
+          lblLateralName: "Name / Label",
+          lblLateralKind: "Flow action",
+          optLateralAdd: "Add flow (+ Inflow)",
+          optLateralSub: "Subtract flow (- Take-off)",
+          lblLateralFlow: "Lateral flow rate",
+          lblLateralUnit: "Unit",
+          lblLateralPos: "Pipe position (0.00–1.00)",
+          lblLateralActive: "Item enabled",
+          btnDeleteItem: "Remove",
+          lblPressureCoupling: "Net flow effect on pipeline pressure",
+          optCouplingNone: "No extra pressure adjustment",
+          optCouplingDp: "Direct ΔP adjustment (bar)",
+          optCouplingExp: "Flow ratio relation (Q_net/Q_base)^n",
           cardResultsTitle: "Calculated Parameters (Preview)",
+          cardChartTitle: "Product Behavior Along the Pipeline",
+          btnMetricVel: "Velocity (m/s)",
+          btnMetricFlow: "Flow (m³/h)",
+          btnMetricPressure: "Pressure (bar)",
+          chartHint: "Slide or hover over the chart to inspect along the section.",
+          chartLegend: "Base (dashed) vs. Simulation (solid)",
           cardTargetTitle: "Reverse Calc — Flow for Target Velocity",
           lblTargetVel: "Target velocity",
           kpiReqActualLabel: "Required operating flow",
@@ -1276,7 +1641,29 @@
           lblVolPressure: "Pressão",
           lblVolFlow: "Vazão",
           lblVolTemp: "Temperatura",
+          lblLateralModule: "Aportes e derivações (ramais laterais)",
+          btnAddAporte: "+ Aporte",
+          btnAddDerivacion: "- Derivação",
+          lblLateralName: "Nome / Referência",
+          lblLateralKind: "Tipo de movimento",
+          optLateralAdd: "Soma vazão (+ Aporte)",
+          optLateralSub: "Subtrai vazão (- Derivação)",
+          lblLateralFlow: "Vazão do ramal",
+          lblLateralUnit: "Unidade",
+          lblLateralPos: "Posição duto (0.00–1.00)",
+          lblLateralActive: "Item ativo",
+          btnDeleteItem: "Excluir",
+          lblPressureCoupling: "Efeito da vazão líquida na pressão do duto",
+          optCouplingNone: "Sem ajuste extra de pressão",
+          optCouplingDp: "Ajuste direto ΔP (bar)",
+          optCouplingExp: "Relação por vazão (Q_net/Q_base)^n",
           cardResultsTitle: "Parâmetros Resultantes (Prévia)",
+          cardChartTitle: "Comportamento do Produto ao Longo do Duto",
+          btnMetricVel: "Velocidade (m/s)",
+          btnMetricFlow: "Vazão (m³/h)",
+          btnMetricPressure: "Pressão (bar)",
+          chartHint: "Deslize ou passe o cursor sobre o gráfico para inspecionar o trecho.",
+          chartLegend: "Base (tracejada) vs. Simulação (contínua)",
           cardTargetTitle: "Cálculo Inverso — Vazão para Velocidade Alvo",
           lblTargetVel: "Velocidade desejada",
           kpiReqActualLabel: "Vazão operacional necessária",
@@ -1286,7 +1673,7 @@
           kpiVelLabel: "Velocidade linear",
           kpiFlowLabel: "Vazão real / operacional",
           kpiVolLabel: "Volume duto / deslocado",
-          kpiTransitLabel: "Tempo trânsito duto",
+          kpiTransitLabel: "Tempo trânsito ducto",
           areaPrefix: "Área",
           daysLabel: "Dias",
           invalidGeomWarn: "Aviso: 2·WT ≥ OD (diâmetro interno inválido)",
@@ -1318,8 +1705,12 @@
         mode: "calc",
         lang: "es",
         theme: "dark",
+        chartMetric: "vel",
         runData: { ...DEFAULT_RUN },
-        calcDraft: { ...DEFAULT_CALC }
+        calcDraft: {
+          ...DEFAULT_CALC,
+          laterals: DEFAULT_CALC.laterals.map((item) => ({ ...item }))
+        }
       };
 
       const prevUnits = {
@@ -1337,6 +1728,8 @@
       let manifestBlobUrl = null;
       let swBlobUrl = null;
       let pwaIconsDataUrl = { icon192: "", icon512: "" };
+      let chartHoverNormPos = null;
+      let lastChartModel = null;
 
       const els = {
         metaThemeColor: document.getElementById("metaThemeColor"),
@@ -1418,7 +1811,27 @@
         volPressureRef: document.getElementById("volPressureRef"),
         lblVolFlow: document.getElementById("lblVolFlow"),
         lblVolTemp: document.getElementById("lblVolTemp"),
+        lateralModuleEnabled: document.getElementById("lateralModuleEnabled"),
+        lblLateralModule: document.getElementById("lblLateralModule"),
+        lateralModuleBody: document.getElementById("lateralModuleBody"),
+        btnAddAporte: document.getElementById("btnAddAporte"),
+        btnAddDerivacion: document.getElementById("btnAddDerivacion"),
+        lateralItemsList: document.getElementById("lateralItemsList"),
+        lblPressureCoupling: document.getElementById("lblPressureCoupling"),
+        optCouplingNone: document.getElementById("optCouplingNone"),
+        optCouplingDp: document.getElementById("optCouplingDp"),
+        optCouplingExp: document.getElementById("optCouplingExp"),
+        pressureCouplingMode: document.getElementById("pressureCouplingMode"),
+        pressureCouplingParam: document.getElementById("pressureCouplingParam"),
+        lateralSummaryBox: document.getElementById("lateralSummaryBox"),
         cardResultsTitle: document.getElementById("cardResultsTitle"),
+        cardChartTitle: document.getElementById("cardChartTitle"),
+        btnMetricVel: document.getElementById("btnMetricVel"),
+        btnMetricFlow: document.getElementById("btnMetricFlow"),
+        btnMetricPressure: document.getElementById("btnMetricPressure"),
+        profileCanvas: document.getElementById("profileCanvas"),
+        chartCursorReadout: document.getElementById("chartCursorReadout"),
+        chartLegendReadout: document.getElementById("chartLegendReadout"),
         kpiVelLabel: document.getElementById("kpiVelLabel"),
         kpiFlowLabel: document.getElementById("kpiFlowLabel"),
         kpiVolLabel: document.getElementById("kpiVolLabel"),
@@ -1530,7 +1943,6 @@
           ctx.lineWidth = Math.max(1.5, size * 0.035);
           ctx.stroke();
 
-          // Líneas de flujo superiores e inferiores
           ctx.beginPath();
           ctx.moveTo(cx - size * 0.25, cy - size * 0.09);
           ctx.quadraticCurveTo(cx - size * 0.08, cy - size * 0.16, cx + size * 0.06, cy - size * 0.09);
@@ -1545,7 +1957,6 @@
           ctx.strokeStyle = "#10b981";
           ctx.stroke();
 
-          // Cuerpo geométrico del pig en verde esmeralda
           const pigW = size * 0.34;
           const pigH = size * 0.24;
           const pigX = cx - size * 0.09;
@@ -1560,7 +1971,6 @@
           ctx.lineWidth = Math.max(1.5, size * 0.032);
           ctx.stroke();
 
-          // Detalles frontales del pig y flecha de flujo
           ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
           ctx.beginPath();
           ctx.arc(pigX + pigW * 0.74, cy - pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
@@ -1645,7 +2055,7 @@
         if (!isHttpOrHttpsContext() || !("serviceWorker" in navigator)) return;
         try {
           const swCode = `
-            const CACHE_NAME = "pigflow-fsl-cache-v1_0_15";
+            const CACHE_NAME = "pigflow-fsl-cache-v1_0_20";
             self.addEventListener("install", (event) => {
               self.skipWaiting();
             });
@@ -1850,6 +2260,7 @@
               mode: state.mode,
               lang: state.lang,
               theme: state.theme,
+              chartMetric: state.chartMetric,
               runData: state.runData,
               calcDraft: state.calcDraft
             })
@@ -1875,6 +2286,9 @@
           if (saved.mode === "run" || saved.mode === "calc") state.mode = saved.mode;
           if (I18N[saved.lang]) state.lang = saved.lang;
           if (saved.theme === "dark" || saved.theme === "light") state.theme = saved.theme;
+          if (saved.chartMetric === "vel" || saved.chartMetric === "flow" || saved.chartMetric === "pressure") {
+            state.chartMetric = saved.chartMetric;
+          }
 
           if (saved.runData && typeof saved.runData === "object") {
             const runStd = getPipeStandard(saved.runData.nominalIn);
@@ -1896,6 +2310,24 @@
                 fromMeters(draftStd.odMm / 1000, dUnit).toFixed(dUnit === "in" ? 3 : 2)
               );
             }
+            draft.lateralsEnabled = Boolean(draft.lateralsEnabled);
+            draft.pressureCouplingMode = ["none", "dp_bar", "flow_exp"].includes(draft.pressureCouplingMode)
+              ? draft.pressureCouplingMode
+              : "flow_exp";
+            draft.pressureCouplingParam = parseNum(draft.pressureCouplingParam, 0.25);
+            draft.laterals = Array.isArray(draft.laterals)
+              ? draft.laterals.map((item, idx) => ({
+                  id: item && item.id ? String(item.id) : "lat_" + idx,
+                  name: item && typeof item.name === "string" && item.name.trim() !== ""
+                    ? item.name
+                    : ((item && item.kind === "sub" ? "Derivación " : "Aporte ") + (idx + 1)),
+                  kind: item && item.kind === "sub" ? "sub" : "add",
+                  flow: Math.max(0, parseNum(item && item.flow, 5000)),
+                  flowUnit: item && item.flowUnit === "m3d" ? "m3d" : "m3h",
+                  position: Math.min(1, Math.max(0, parseNum(item && item.position, 0.5))),
+                  enabled: item ? Boolean(item.enabled) : true
+                }))
+              : DEFAULT_CALC.laterals.map((item) => ({ ...item }));
             state.calcDraft = draft;
           }
         } catch (e) {
@@ -1938,7 +2370,11 @@
           temp: parseNum(els.runTemp.value, 18.0),
           tempUnit: "C",
           targetVel: Math.max(0, parseNum(els.targetVel.value, 4.0)),
-          targetVelUnit: els.targetVelUnit.value || "ms"
+          targetVelUnit: els.targetVelUnit.value || "ms",
+          lateralsEnabled: state.calcDraft.lateralsEnabled,
+          pressureCouplingMode: state.calcDraft.pressureCouplingMode,
+          pressureCouplingParam: state.calcDraft.pressureCouplingParam,
+          laterals: state.calcDraft.laterals.map((item) => ({ ...item }))
         };
       }
 
@@ -1957,6 +2393,197 @@
         const isManual = els.volNominalSize.value === "manual";
         els.lblVolDiameter.textContent = isManual ? t.lblVolDiameterId : t.lblVolDiameterOd;
         els.volDiameter.readOnly = !isManual;
+      }
+
+      function syncLateralModuleVisibility() {
+        const isRun = state.mode === "run";
+        const enabled = Boolean(state.calcDraft.lateralsEnabled);
+        els.lateralModuleEnabled.checked = enabled;
+        els.lateralModuleEnabled.disabled = isRun;
+        els.lateralModuleBody.classList.toggle("hidden", !enabled);
+
+        const disableControls = isRun || !enabled;
+        els.btnAddAporte.disabled = disableControls;
+        els.btnAddDerivacion.disabled = disableControls;
+        els.pressureCouplingMode.disabled = disableControls;
+        els.pressureCouplingParam.disabled = disableControls || state.calcDraft.pressureCouplingMode === "none";
+      }
+
+      function renderLateralCards() {
+        const t = I18N[state.lang];
+        const isRun = state.mode === "run";
+        const enabled = Boolean(state.calcDraft.lateralsEnabled);
+        const disableItem = isRun || !enabled;
+        const items = state.calcDraft.laterals;
+
+        els.lateralItemsList.textContent = "";
+
+        items.forEach((item, index) => {
+          const isAdd = item.kind !== "sub";
+          const card = document.createElement("div");
+          card.className = "lateral-card";
+
+          const top = document.createElement("div");
+          top.className = "lateral-card-top";
+
+          const badge = document.createElement("span");
+          badge.className = "lateral-card-badge " + (isAdd ? "badge-add" : "badge-sub");
+          badge.textContent = (isAdd ? "+ " : "- ") + (item.name || ((isAdd ? "Aporte " : "Derivación ") + (index + 1)));
+
+          const activeLabel = document.createElement("label");
+          activeLabel.className = "toggle-pill";
+          activeLabel.style.fontSize = "0.76rem";
+          const chkActive = document.createElement("input");
+          chkActive.type = "checkbox";
+          chkActive.checked = Boolean(item.enabled);
+          chkActive.disabled = disableItem;
+          const activeSpan = document.createElement("span");
+          activeSpan.textContent = t.lblLateralActive;
+          activeLabel.appendChild(chkActive);
+          activeLabel.appendChild(activeSpan);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del";
+          delBtn.textContent = t.btnDeleteItem;
+          delBtn.disabled = disableItem;
+
+          top.appendChild(badge);
+          top.appendChild(activeLabel);
+          top.appendChild(delBtn);
+
+          const grid = document.createElement("div");
+          grid.className = "lateral-grid";
+
+          // 1. Nombre / Referencia
+          const fName = document.createElement("div");
+          fName.className = "lateral-field";
+          const lName = document.createElement("label");
+          lName.textContent = t.lblLateralName;
+          const iName = document.createElement("input");
+          iName.type = "text";
+          iName.value = item.name || "";
+          iName.disabled = disableItem;
+          fName.appendChild(lName);
+          fName.appendChild(iName);
+
+          // 2. Tipo de movimiento
+          const fKind = document.createElement("div");
+          fKind.className = "lateral-field";
+          const lKind = document.createElement("label");
+          lKind.textContent = t.lblLateralKind;
+          const sKind = document.createElement("select");
+          const oAdd = document.createElement("option");
+          oAdd.value = "add";
+          oAdd.textContent = t.optLateralAdd;
+          const oSub = document.createElement("option");
+          oSub.value = "sub";
+          oSub.textContent = t.optLateralSub;
+          sKind.appendChild(oAdd);
+          sKind.appendChild(oSub);
+          sKind.value = item.kind === "sub" ? "sub" : "add";
+          sKind.disabled = disableItem;
+          fKind.appendChild(lKind);
+          fKind.appendChild(sKind);
+
+          // 3. Caudal del lateral
+          const fFlow = document.createElement("div");
+          fFlow.className = "lateral-field";
+          const lFlow = document.createElement("label");
+          lFlow.textContent = t.lblLateralFlow;
+          const iFlow = document.createElement("input");
+          iFlow.type = "number";
+          iFlow.step = "10";
+          iFlow.min = "0";
+          iFlow.value = item.flow ?? 0;
+          iFlow.disabled = disableItem;
+          fFlow.appendChild(lFlow);
+          fFlow.appendChild(iFlow);
+
+          // 4. Unidad de caudal
+          const fUnit = document.createElement("div");
+          fUnit.className = "lateral-field";
+          const lUnit = document.createElement("label");
+          lUnit.textContent = t.lblLateralUnit;
+          const sUnit = document.createElement("select");
+          const oM3h = document.createElement("option");
+          oM3h.value = "m3h";
+          oM3h.textContent = "m³/h";
+          const oM3d = document.createElement("option");
+          oM3d.value = "m3d";
+          oM3d.textContent = "m³/d";
+          sUnit.appendChild(oM3h);
+          sUnit.appendChild(oM3d);
+          sUnit.value = item.flowUnit === "m3d" ? "m3d" : "m3h";
+          sUnit.disabled = disableItem;
+          fUnit.appendChild(lUnit);
+          fUnit.appendChild(sUnit);
+
+          // 5. Posición en el ducto (0.00 a 1.00)
+          const fPos = document.createElement("div");
+          fPos.className = "lateral-field";
+          const lPos = document.createElement("label");
+          lPos.textContent = t.lblLateralPos;
+          const iPos = document.createElement("input");
+          iPos.type = "number";
+          iPos.step = "0.05";
+          iPos.min = "0";
+          iPos.max = "1";
+          iPos.value = item.position ?? 0.5;
+          iPos.disabled = disableItem;
+          fPos.appendChild(lPos);
+          fPos.appendChild(iPos);
+
+          grid.appendChild(fName);
+          grid.appendChild(fKind);
+          grid.appendChild(fFlow);
+          grid.appendChild(fUnit);
+          grid.appendChild(fPos);
+
+          card.appendChild(top);
+          card.appendChild(grid);
+          els.lateralItemsList.appendChild(card);
+
+          // Eventos por tarjeta
+          chkActive.addEventListener("change", () => {
+            item.enabled = chkActive.checked;
+            updateAndPersist();
+          });
+
+          delBtn.addEventListener("click", () => {
+            state.calcDraft.laterals = state.calcDraft.laterals.filter((x) => x.id !== item.id);
+            renderLateralCards();
+            updateAndPersist();
+          });
+
+          iName.addEventListener("input", () => {
+            item.name = iName.value;
+            const addNow = sKind.value !== "sub";
+            badge.textContent = (addNow ? "+ " : "- ") + (item.name || ((addNow ? "Aporte " : "Derivación ") + (index + 1)));
+            saveState();
+          });
+
+          sKind.addEventListener("change", () => {
+            item.kind = sKind.value === "sub" ? "sub" : "add";
+            const addNow = item.kind !== "sub";
+            badge.className = "lateral-card-badge " + (addNow ? "badge-add" : "badge-sub");
+            badge.textContent = (addNow ? "+ " : "- ") + (item.name || ((addNow ? "Aporte " : "Derivación ") + (index + 1)));
+            updateAndPersist();
+          });
+
+          const onNumChange = () => {
+            item.flow = Math.max(0, parseNum(iFlow.value, 0));
+            item.flowUnit = sUnit.value === "m3d" ? "m3d" : "m3h";
+            item.position = Math.min(1, Math.max(0, parseNum(iPos.value, 0.5)));
+            updateAndPersist();
+          };
+
+          iFlow.addEventListener("input", onNumChange);
+          iFlow.addEventListener("change", onNumChange);
+          sUnit.addEventListener("change", onNumChange);
+          iPos.addEventListener("input", onNumChange);
+          iPos.addEventListener("change", onNumChange);
+        });
       }
 
       function applyValuesToVolumeInputs(data) {
@@ -1979,8 +2606,14 @@
         els.targetVel.value = data.targetVel ?? 4.0;
         els.targetVelUnit.value = data.targetVelUnit || "ms";
         els.gasZRow.classList.toggle("hidden", data.fluid !== "gas");
+
+        els.pressureCouplingMode.value = state.calcDraft.pressureCouplingMode || "flow_exp";
+        els.pressureCouplingParam.value = state.calcDraft.pressureCouplingParam ?? 0.25;
+
         syncPrevUnitsFromDom();
         updateDiameterFieldState();
+        syncLateralModuleVisibility();
+        renderLateralCards();
       }
 
       function readVolumeInputsToCalcDraft() {
@@ -2002,7 +2635,11 @@
           temp: parseNum(els.volTemp.value, state.calcDraft.temp),
           tempUnit: els.volTempUnit.value,
           targetVel: Math.max(0, parseNum(els.targetVel.value, state.calcDraft.targetVel)),
-          targetVelUnit: els.targetVelUnit.value
+          targetVelUnit: els.targetVelUnit.value,
+          lateralsEnabled: Boolean(els.lateralModuleEnabled.checked),
+          pressureCouplingMode: els.pressureCouplingMode.value,
+          pressureCouplingParam: parseNum(els.pressureCouplingParam.value, 0.25),
+          laterals: state.calcDraft.laterals
         };
       }
 
@@ -2031,6 +2668,7 @@
 
         if (!isHydrating) {
           registerDynamicManifest();
+          drawProfileChart();
         }
       }
 
@@ -2092,7 +2730,24 @@
         els.lblVolFlow.textContent = t.lblVolFlow;
         els.lblVolTemp.textContent = t.lblVolTemp;
 
+        els.lblLateralModule.textContent = t.lblLateralModule;
+        els.btnAddAporte.textContent = t.btnAddAporte;
+        els.btnAddDerivacion.textContent = t.btnAddDerivacion;
+        els.lblPressureCoupling.textContent = t.lblPressureCoupling;
+        els.optCouplingNone.textContent = t.optCouplingNone;
+        els.optCouplingDp.textContent = t.optCouplingDp;
+        els.optCouplingExp.textContent = t.optCouplingExp;
+
         els.cardResultsTitle.textContent = t.cardResultsTitle;
+        els.cardChartTitle.textContent = t.cardChartTitle;
+        els.btnMetricVel.textContent = t.btnMetricVel;
+        els.btnMetricFlow.textContent = t.btnMetricFlow;
+        els.btnMetricPressure.textContent = t.btnMetricPressure;
+        els.chartLegendReadout.textContent = t.chartLegend;
+        if (!chartHoverNormPos) {
+          els.chartCursorReadout.textContent = t.chartHint;
+        }
+
         els.cardTargetTitle.textContent = t.cardTargetTitle;
         els.lblTargetVel.textContent = t.lblTargetVel;
         els.kpiReqActualLabel.textContent = t.kpiReqActualLabel;
@@ -2114,6 +2769,7 @@
         updateModeTexts();
         updateInstallHelperUi();
         if (!isHydrating) {
+          renderLateralCards();
           registerDynamicManifest();
         }
       }
@@ -2161,8 +2817,207 @@
       }
 
       /* =======================================================================
-         CÁLCULO HIDRÁULICO Y CÁLCULO INVERSO
+         CÁLCULO HIDRÁULICO, APORTES/DERIVACIONES Y GRÁFICO INTERACTIVO
          ======================================================================= */
+      function computeCoupledPressureBar(baseBar, qBase, qNet, couplingMode, couplingParam) {
+        if (couplingMode === "dp_bar") {
+          return baseBar + couplingParam;
+        }
+        if (couplingMode === "flow_exp" && qBase > 0 && qNet >= 0) {
+          const ratio = qNet / qBase;
+          const n = Math.max(-2, Math.min(2, couplingParam));
+          return baseBar * Math.pow(ratio, n);
+        }
+        return baseBar;
+      }
+
+      function computeOperatingFlow(qInputM3h, fluid, pBarAbs, tKelvin, zFactor) {
+        if (fluid !== "gas") return qInputM3h;
+        return qInputM3h * (STD_PRESSURE_BAR / pBarAbs) * (tKelvin / STD_TEMP_K) * zFactor;
+      }
+
+      function drawProfileChart() {
+        const canvas = els.profileCanvas;
+        if (!canvas || !lastChartModel) return;
+        try {
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          const cssWidth = canvas.clientWidth || 880;
+          const cssHeight = canvas.clientHeight || 240;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const targetW = Math.round(cssWidth * dpr);
+          const targetH = Math.round(cssHeight * dpr);
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+          }
+
+          ctx.save();
+          ctx.scale(dpr, dpr);
+
+          const isLight = state.theme === "light";
+          const gridColor = isLight ? "rgba(15, 23, 42, 0.1)" : "rgba(148, 163, 184, 0.12)";
+          const axisColor = isLight ? "#475569" : "#94a3b8";
+          const baseLineColor = isLight ? "#64748b" : "#94a3b8";
+          const simLineColor = state.chartMetric === "vel" ? "#10b981" : (state.chartMetric === "flow" ? "#38bdf8" : "#f59e0b");
+
+          ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+          const padL = 54;
+          const padR = 18;
+          const padT = 18;
+          const padB = 28;
+          const plotW = Math.max(40, cssWidth - padL - padR);
+          const plotH = Math.max(40, cssHeight - padT - padB);
+
+          const points = lastChartModel.points;
+          if (!points || points.length < 2) {
+            ctx.restore();
+            return;
+          }
+
+          const metricKey = state.chartMetric;
+          const simVals = points.map((p) => p[metricKey + "Sim"]);
+          const baseVals = points.map((p) => p[metricKey + "Base"]);
+          const allVals = simVals.concat(baseVals);
+          if (metricKey === "vel" && lastChartModel.targetVelMs > 0) {
+            allVals.push(lastChartModel.targetVelMs);
+          }
+
+          let minVal = Math.min.apply(null, allVals);
+          let maxVal = Math.max.apply(null, allVals);
+          if (!Number.isFinite(minVal)) minVal = 0;
+          if (!Number.isFinite(maxVal)) maxVal = 1;
+          if (Math.abs(maxVal - minVal) < 1e-6) {
+            maxVal = minVal + 1;
+          }
+          const span = maxVal - minVal;
+          const yMin = Math.max(0, minVal - span * 0.1);
+          const yMax = maxVal + span * 0.12;
+          const ySpan = Math.max(1e-6, yMax - yMin);
+
+          const toX = (posNorm) => padL + posNorm * plotW;
+          const toY = (val) => padT + plotH - ((val - yMin) / ySpan) * plotH;
+
+          // Grilla horizontal y etiquetas Y
+          ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, monospace";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          const rows = 4;
+          for (let r = 0; r <= rows; r += 1) {
+            const frac = r / rows;
+            const yVal = yMin + (1 - frac) * ySpan;
+            const yPx = padT + frac * plotH;
+            ctx.strokeStyle = gridColor;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padL, yPx);
+            ctx.lineTo(padL + plotW, yPx);
+            ctx.stroke();
+
+            ctx.fillStyle = axisColor;
+            ctx.fillText(yVal.toFixed(metricKey === "vel" ? 2 : 1), padL - 7, yPx);
+          }
+
+          // Etiquetas de distancia en X
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          const totalKm = lastChartModel.lengthKm;
+          [0, 0.25, 0.5, 0.75, 1].forEach((pos) => {
+            const xPx = toX(pos);
+            ctx.fillStyle = axisColor;
+            ctx.fillText(`${(pos * totalKm).toFixed(1)} km`, xPx, padT + plotH + 6);
+          });
+
+          // Marcadores verticales de laterales activos
+          lastChartModel.activeLaterals.forEach((lat) => {
+            const lx = toX(lat.position);
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = lat.kind === "add" ? "#10b981" : "#f87171";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(lx, padT);
+            ctx.lineTo(lx, padT + plotH);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Línea de velocidad objetivo si aplica
+          if (metricKey === "vel" && lastChartModel.targetVelMs > 0) {
+            const ty = toY(lastChartModel.targetVelMs);
+            if (ty >= padT && ty <= padT + plotH) {
+              ctx.save();
+              ctx.setLineDash([6, 4]);
+              ctx.strokeStyle = "#f59e0b";
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(padL, ty);
+              ctx.lineTo(padL + plotW, ty);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          // Curva base (punteada)
+          ctx.save();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = baseLineColor;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          points.forEach((pt, idx) => {
+            const x = toX(pt.pos);
+            const y = toY(pt[metricKey + "Base"]);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.restore();
+
+          // Curva simulada (continua)
+          ctx.strokeStyle = simLineColor;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          points.forEach((pt, idx) => {
+            const x = toX(pt.pos);
+            const y = toY(pt[metricKey + "Sim"]);
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+
+          // Cursor interactivo si el usuario pasa dedo o mouse
+          if (chartHoverNormPos !== null && Number.isFinite(chartHoverNormPos)) {
+            const clamped = Math.min(1, Math.max(0, chartHoverNormPos));
+            const idx = Math.min(points.length - 1, Math.round(clamped * (points.length - 1)));
+            const pt = points[idx];
+            const cx = toX(pt.pos);
+            const cy = toY(pt[metricKey + "Sim"]);
+
+            ctx.strokeStyle = isLight ? "rgba(2, 132, 199, 0.45)" : "rgba(56, 189, 248, 0.45)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(cx, padT);
+            ctx.lineTo(cx, padT + plotH);
+            ctx.stroke();
+
+            ctx.fillStyle = simLineColor;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            const unitSuffix = metricKey === "vel" ? "m/s" : (metricKey === "flow" ? "m³/h" : "bar");
+            els.chartCursorReadout.textContent =
+              `${(pt.pos * totalKm).toFixed(2)} km (${(pt.pos * 100).toFixed(0)}%) · Sim: ${pt[metricKey + "Sim"].toFixed(2)} ${unitSuffix} · Base: ${pt[metricKey + "Base"].toFixed(2)} ${unitSuffix}`;
+          }
+
+          ctx.restore();
+        } catch (e) {
+          // Evitar errores de dibujo en canvas
+        }
+      }
+
       function clearResults(t, geomErrorMsg) {
         els.resVelMs.textContent = "-- m/s";
         els.resVelKmh.textContent = "-- km/h";
@@ -2177,6 +3032,9 @@
         els.resReqInput.textContent = "-- m³/h";
         els.resTargetTransit.textContent = "-- h";
         els.resTargetTransitSub.textContent = "HH:MM: --";
+        if (els.lateralSummaryBox) {
+          els.lateralSummaryBox.textContent = "--";
+        }
         if (geomErrorMsg) {
           els.pipeGeomSummary.textContent = geomErrorMsg;
           els.pipeGeomSummary.classList.add("warn-geom");
@@ -2192,6 +3050,7 @@
         els.wallRow.classList.toggle("hidden", isManual);
         els.gasZRow.classList.toggle("hidden", fluid !== "gas");
         updateDiameterFieldState();
+        syncLateralModuleVisibility();
 
         let dMeters = 0;
 
@@ -2236,36 +3095,92 @@
           toLengthMeters(parseNum(els.volPipeLength.value, 0), els.volPipeLengthUnit.value)
         );
         const pRaw = parseNum(els.volPressure.value, 0);
-        const pBarAbs = toBarAbs(pRaw, els.volPressureUnit.value, els.volPressureRef.value);
-        const qInputM3h = Math.max(0, toM3PerHour(parseNum(els.volFlow.value, 0), els.volFlowUnit.value));
+        const pBarInput = toBar(pRaw, els.volPressureUnit.value);
+        const pBarAbsBase = els.volPressureRef.value === "abs" ? pBarInput : pBarInput + STD_PRESSURE_BAR;
+        const qBaseM3h = Math.max(0, toM3PerHour(parseNum(els.volFlow.value, 0), els.volFlowUnit.value));
         const tKelvin = Math.max(1, toKelvin(parseNum(els.volTemp.value, 0), els.volTempUnit.value));
         const zFactor = Math.min(1.5, Math.max(0.2, parseNum(els.volGasZ.value, 0.9)));
 
-        if (dMeters <= 0 || (fluid === "gas" && pBarAbs <= 0.01)) {
-          clearResults(t, fluid === "gas" && pBarAbs <= 0.01 ? t.invalidPressWarn : null);
+        // Calcular laterales activos si el módulo está activado
+        const moduleOn = Boolean(els.lateralModuleEnabled.checked);
+        const activeLaterals = moduleOn
+          ? state.calcDraft.laterals
+              .filter((x) => x.enabled)
+              .map((x) => {
+                const qM3h = Math.max(0, toM3PerHour(parseNum(x.flow, 0), x.flowUnit));
+                const signedQ = x.kind === "sub" ? -qM3h : qM3h;
+                const pos = Math.min(1, Math.max(0, parseNum(x.position, 0.5)));
+                return { ...x, qM3h, signedQ, position: pos };
+              })
+          : [];
+
+        const totalDeltaQM3h = activeLaterals.reduce((acc, item) => acc + item.signedQ, 0);
+        const qNetM3h = Math.max(0, qBaseM3h + totalDeltaQM3h);
+
+        const couplingMode = els.pressureCouplingMode.value;
+        const couplingParam = parseNum(els.pressureCouplingParam.value, 0.25);
+
+        const pBarInputEff = moduleOn
+          ? computeCoupledPressureBar(pBarInput, qBaseM3h, qNetM3h, couplingMode, couplingParam)
+          : pBarInput;
+        const pBarAbsEff = els.volPressureRef.value === "abs" ? pBarInputEff : pBarInputEff + STD_PRESSURE_BAR;
+
+        if (els.lateralSummaryBox) {
+          const signStr = totalDeltaQM3h >= 0 ? `+${totalDeltaQM3h.toFixed(0)}` : totalDeltaQM3h.toFixed(0);
+          els.lateralSummaryBox.textContent =
+            `ΔQ: ${signStr} m³/h · Q neto: ${qNetM3h.toFixed(0)} m³/h · P sim: ${pBarInputEff.toFixed(2)} bar`;
+        }
+
+        if (dMeters <= 0 || (fluid === "gas" && (pBarAbsBase <= 0.01 || pBarAbsEff <= 0.01))) {
+          clearResults(t, fluid === "gas" ? t.invalidPressWarn : null);
           return;
         }
 
         const areaM2 = Math.PI * Math.pow(dMeters / 2, 2);
         const pipeVolM3 = areaM2 * lengthMeters;
 
-        let qActualM3h = qInputM3h;
-        if (fluid === "gas") {
-          qActualM3h = qInputM3h * (STD_PRESSURE_BAR / pBarAbs) * (tKelvin / STD_TEMP_K) * zFactor;
+        const qActualBaseM3h = computeOperatingFlow(qBaseM3h, fluid, pBarAbsBase, tKelvin, zFactor);
+        const qActualSimM3h = computeOperatingFlow(qNetM3h, fluid, pBarAbsEff, tKelvin, zFactor);
+
+        const velMs = (qActualSimM3h / 3600) / areaM2;
+        const velKmh = velMs * 3.6;
+        const velBaseMs = (qActualBaseM3h / 3600) / areaM2;
+
+        // Tránsito considerando tramos de laterales activos si hay longitud > 0
+        let transitHours = 0;
+        if (lengthMeters > 0) {
+          const sortedLats = activeLaterals
+            .slice()
+            .sort((a, b) => a.position - b.position);
+          let prevPos = 0;
+          let runningQInput = qBaseM3h;
+          for (let i = 0; i <= sortedLats.length; i += 1) {
+            const nextPos = i < sortedLats.length ? sortedLats[i].position : 1;
+            const segMeters = Math.max(0, (nextPos - prevPos) * lengthMeters);
+            const segPBarInput = moduleOn
+              ? computeCoupledPressureBar(pBarInput, qBaseM3h, runningQInput, couplingMode, couplingParam)
+              : pBarInput;
+            const segPAbs = els.volPressureRef.value === "abs" ? segPBarInput : segPBarInput + STD_PRESSURE_BAR;
+            const segQAct = computeOperatingFlow(Math.max(0, runningQInput), fluid, segPAbs, tKelvin, zFactor);
+            const segVelMs = (segQAct / 3600) / areaM2;
+            if (segVelMs > 0 && segMeters > 0) {
+              transitHours += segMeters / (segVelMs * 3600);
+            }
+            if (i < sortedLats.length) {
+              runningQInput = Math.max(0, runningQInput + sortedLats[i].signedQ);
+              prevPos = nextPos;
+            }
+          }
         }
 
-        const qActualM3s = qActualM3h / 3600;
-        const velMs = qActualM3s / areaM2;
-        const velKmh = velMs * 3.6;
-        const transitHours = velKmh > 0 ? (lengthMeters / 1000) / velKmh : 0;
         const transitFmt = formatDuration(transitHours, t.daysLabel);
 
         els.resVelMs.textContent = `${velMs.toFixed(2)} m/s`;
         els.resVelKmh.textContent = `${velKmh.toFixed(2)} km/h`;
-        els.resFlowActual.textContent = `${qActualM3h.toFixed(1)} m³/h`;
+        els.resFlowActual.textContent = `${qActualSimM3h.toFixed(1)} m³/h`;
         els.resArea.textContent = `${t.areaPrefix}: ${areaM2.toFixed(4)} m²`;
         els.resPipeVol.textContent = `${pipeVolM3.toFixed(0)} m³`;
-        els.resVolDay.textContent = `1 h: ${qActualM3h.toFixed(0)} m³ · 24 h: ${(qActualM3h * 24).toFixed(0)} m³`;
+        els.resVolDay.textContent = `1 h: ${qActualSimM3h.toFixed(0)} m³ · 24 h: ${(qActualSimM3h * 24).toFixed(0)} m³`;
         els.resTransitTime.textContent = transitFmt.main;
         els.resTransitDetail.textContent = transitFmt.sub;
 
@@ -2276,7 +3191,7 @@
 
         let reqInputM3h = reqActualM3h;
         if (fluid === "gas") {
-          reqInputM3h = reqActualM3h / ((STD_PRESSURE_BAR / pBarAbs) * (tKelvin / STD_TEMP_K) * zFactor);
+          reqInputM3h = reqActualM3h / ((STD_PRESSURE_BAR / pBarAbsEff) * (tKelvin / STD_TEMP_K) * zFactor);
         }
 
         const targetTransitHours = targetVelKmh > 0 ? (lengthMeters / 1000) / targetVelKmh : 0;
@@ -2287,6 +3202,43 @@
         els.resReqInput.textContent = `${reqInputM3h.toFixed(0)} m³/h`;
         els.resTargetTransit.textContent = targetTransitFmt.main;
         els.resTargetTransitSub.textContent = targetTransitFmt.sub.split(" · ")[0];
+
+        // Preparar modelo para gráfico en canvas
+        const steps = 60;
+        const points = [];
+        for (let s = 0; s <= steps; s += 1) {
+          const pos = s / steps;
+          let accQInput = qBaseM3h;
+          for (let j = 0; j < activeLaterals.length; j += 1) {
+            if (activeLaterals[j].position <= pos + 1e-9) {
+              accQInput = Math.max(0, accQInput + activeLaterals[j].signedQ);
+            }
+          }
+          const simPBarInput = moduleOn
+            ? computeCoupledPressureBar(pBarInput, qBaseM3h, accQInput, couplingMode, couplingParam)
+            : pBarInput;
+          const simPAbs = els.volPressureRef.value === "abs" ? simPBarInput : simPBarInput + STD_PRESSURE_BAR;
+          const simQAct = computeOperatingFlow(accQInput, fluid, simPAbs, tKelvin, zFactor);
+          const simVel = (simQAct / 3600) / areaM2;
+
+          points.push({
+            pos,
+            velBase: velBaseMs,
+            velSim: simVel,
+            flowBase: qActualBaseM3h,
+            flowSim: simQAct,
+            pressureBase: pBarInput,
+            pressureSim: simPBarInput
+          });
+        }
+
+        lastChartModel = {
+          lengthKm: lengthMeters / 1000,
+          targetVelMs,
+          activeLaterals,
+          points
+        };
+        drawProfileChart();
 
         if (state.mode === "calc" && !isHydrating) {
           readVolumeInputsToCalcDraft();
@@ -2407,6 +3359,7 @@
           els.tabRunData.classList.remove("active");
           els.panelVolumes.classList.remove("hidden");
           els.panelRunData.classList.add("hidden");
+          drawProfileChart();
         });
 
         els.tabRunData.addEventListener("click", () => {
@@ -2428,7 +3381,10 @@
         });
 
         els.btnCopyFromRun.addEventListener("click", () => {
-          state.calcDraft = { ...getRunSnapshot() };
+          state.calcDraft = {
+            ...getRunSnapshot(),
+            laterals: state.calcDraft.laterals.map((x) => ({ ...x }))
+          };
           if (state.mode === "calc") {
             applyValuesToVolumeInputs(state.calcDraft);
           }
@@ -2436,11 +3392,97 @@
         });
 
         els.btnResetCalc.addEventListener("click", () => {
-          state.calcDraft = { ...DEFAULT_CALC };
+          state.calcDraft = {
+            ...DEFAULT_CALC,
+            laterals: DEFAULT_CALC.laterals.map((x) => ({ ...x }))
+          };
           if (state.mode === "calc") {
             applyValuesToVolumeInputs(state.calcDraft);
           }
           updateAndPersist();
+        });
+
+        // Aportes y derivaciones
+        els.lateralModuleEnabled.addEventListener("change", () => {
+          state.calcDraft.lateralsEnabled = Boolean(els.lateralModuleEnabled.checked);
+          syncLateralModuleVisibility();
+          renderLateralCards();
+          updateAndPersist();
+        });
+
+        els.btnAddAporte.addEventListener("click", () => {
+          const countAdd = state.calcDraft.laterals.filter((x) => x.kind !== "sub").length + 1;
+          state.calcDraft.laterals.push(createLateralItem("add", countAdd));
+          renderLateralCards();
+          updateAndPersist();
+        });
+
+        els.btnAddDerivacion.addEventListener("click", () => {
+          const countSub = state.calcDraft.laterals.filter((x) => x.kind === "sub").length + 1;
+          state.calcDraft.laterals.push(createLateralItem("sub", countSub));
+          renderLateralCards();
+          updateAndPersist();
+        });
+
+        els.pressureCouplingMode.addEventListener("change", () => {
+          state.calcDraft.pressureCouplingMode = els.pressureCouplingMode.value;
+          if (state.calcDraft.pressureCouplingMode === "dp_bar" && parseNum(els.pressureCouplingParam.value, 0) === 0.25) {
+            state.calcDraft.pressureCouplingParam = -1.5;
+            els.pressureCouplingParam.value = "-1.5";
+          } else if (state.calcDraft.pressureCouplingMode === "flow_exp" && parseNum(els.pressureCouplingParam.value, 0) === -1.5) {
+            state.calcDraft.pressureCouplingParam = 0.25;
+            els.pressureCouplingParam.value = "0.25";
+          }
+          syncLateralModuleVisibility();
+          updateAndPersist();
+        });
+
+        els.pressureCouplingParam.addEventListener("input", () => {
+          state.calcDraft.pressureCouplingParam = parseNum(els.pressureCouplingParam.value, 0);
+          updateAndPersist();
+        });
+
+        // Selector de métrica del gráfico
+        [els.btnMetricVel, els.btnMetricFlow, els.btnMetricPressure].forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.chartMetric = btn.dataset.metric;
+            els.btnMetricVel.classList.toggle("active", state.chartMetric === "vel");
+            els.btnMetricFlow.classList.toggle("active", state.chartMetric === "flow");
+            els.btnMetricPressure.classList.toggle("active", state.chartMetric === "pressure");
+            drawProfileChart();
+            saveState();
+          });
+        });
+
+        // Inspección interactiva en canvas (mouse y touch)
+        const updateCanvasPointer = (clientX) => {
+          const rect = els.profileCanvas.getBoundingClientRect();
+          const padL = 54;
+          const padR = 18;
+          const plotW = Math.max(1, rect.width - padL - padR);
+          const relX = (clientX - rect.left - padL) / plotW;
+          chartHoverNormPos = Math.min(1, Math.max(0, relX));
+          drawProfileChart();
+        };
+
+        els.profileCanvas.addEventListener("mousemove", (e) => updateCanvasPointer(e.clientX));
+        els.profileCanvas.addEventListener("mouseleave", () => {
+          chartHoverNormPos = null;
+          els.chartCursorReadout.textContent = I18N[state.lang].chartHint;
+          drawProfileChart();
+        });
+        els.profileCanvas.addEventListener(
+          "touchmove",
+          (e) => {
+            if (e.touches && e.touches.length > 0) {
+              updateCanvasPointer(e.touches[0].clientX);
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener("resize", () => {
+          drawProfileChart();
         });
 
         const simInputs = [
@@ -2548,6 +3590,9 @@
           applyLanguageTexts();
           applyRunDataToInputs();
           applyModeState(state.mode);
+          els.btnMetricVel.classList.toggle("active", state.chartMetric === "vel");
+          els.btnMetricFlow.classList.toggle("active", state.chartMetric === "flow");
+          els.btnMetricPressure.classList.toggle("active", state.chartMetric === "pressure");
         } finally {
           isHydrating = false;
         }
