@@ -1,2570 +1,1575 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" id="metaThemeColor" content="#0b111a" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" id="metaAppleStatusBar" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="PigFlow" />
-  <link rel="manifest" id="pwaManifestLink" href="#" />
-  <link rel="apple-touch-icon" id="appleTouchIconLink" href="" />
-  <title>PigFlow by Fran SaLou — v1.0.15</title>
-  <style>
-    /* =========================================================================
-       TOKENS DE TEMA (OSCURO POR DEFECTO Y CLARO PARA CAMPO / EXTERIORES)
-       ========================================================================= */
-    :root,
-    [data-theme="dark"] {
-      --bg-app: #0b111a;
-      --bg-panel: #121b28;
-      --bg-card: #172232;
-      --bg-input: #0e1622;
-      --bg-disabled: #0b1119;
-      --border: #26364d;
-      --border-focus: #38bdf8;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-run: #10b981;
-      --accent-run-bg: rgba(16, 185, 129, 0.14);
-      --accent-run-fg: #04130d;
-      --accent-calc: #38bdf8;
-      --accent-calc-bg: rgba(56, 189, 248, 0.14);
-      --accent-calc-fg: #04121c;
-      --pill-bg: rgba(148, 163, 184, 0.14);
-      --logo-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(16, 185, 129, 0.16));
-      --logo-border: rgba(56, 189, 248, 0.36);
-      --logo-ring: #94a3b8;
-      --logo-core: #121b28;
-      --install-bg: rgba(16, 185, 129, 0.08);
-      --install-border: rgba(16, 185, 129, 0.32);
-      --warn: #f59e0b;
-      --notice-bg: rgba(245, 158, 11, 0.1);
-      --notice-border: rgba(245, 158, 11, 0.35);
-      --notice-text: #fde68a;
-      --danger: #f87171;
-      --warn-geom-bg: rgba(248, 113, 113, 0.12);
-      --warn-geom-border: rgba(248, 113, 113, 0.55);
-      --warn-geom-text: #fecaca;
-      --shadow-card: none;
-      --radius: 12px;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    [data-theme="light"] {
-      --bg-app: #f1f5f9;
-      --bg-panel: #ffffff;
-      --bg-card: #f8fafc;
-      --bg-input: #ffffff;
-      --bg-disabled: #e2e8f0;
-      --border: #cbd5e1;
-      --border-focus: #0284c7;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent-run: #059669;
-      --accent-run-bg: rgba(5, 150, 105, 0.12);
-      --accent-run-fg: #ffffff;
-      --accent-calc: #0284c7;
-      --accent-calc-bg: rgba(2, 132, 199, 0.12);
-      --accent-calc-fg: #ffffff;
-      --pill-bg: #e2e8f0;
-      --logo-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(5, 150, 105, 0.12));
-      --logo-border: rgba(2, 132, 199, 0.32);
-      --logo-ring: #334155;
-      --logo-core: #ffffff;
-      --install-bg: rgba(5, 150, 105, 0.08);
-      --install-border: rgba(5, 150, 105, 0.3);
-      --warn: #d97706;
-      --notice-bg: #fef3c7;
-      --notice-border: #f59e0b;
-      --notice-text: #92400e;
-      --danger: #dc2626;
-      --warn-geom-bg: #fee2e2;
-      --warn-geom-border: #ef4444;
-      --warn-geom-text: #991b1b;
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    /* =========================================================================
-       ESTILOS BASE Y ESTRUCTURA
-       ========================================================================= */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg-app);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.45;
-      padding: 16px;
-      min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .app-shell {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .top-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding: 14px 18px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-card);
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .app-icon-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--logo-bg);
-      border: 1px solid var(--logo-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .app-icon-svg {
-      width: 34px;
-      height: 34px;
-      display: block;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      color: var(--text-main);
-    }
-
-    .brand-by {
-      font-weight: 600;
-      color: var(--accent-calc);
-      font-size: 0.92rem;
-    }
-
-    .version-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      background: var(--pill-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      letter-spacing: 0.03em;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--accent-calc);
-      color: var(--accent-calc);
-    }
-
-    .theme-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    .lang-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .lang-btn {
-      background: var(--bg-input);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--accent-calc-bg);
-      color: var(--accent-calc);
-      border-color: var(--accent-calc);
-    }
-
-    .tab-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .tab-btn {
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border-color: var(--accent-calc);
-    }
-
-    .panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .mode-banner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--bg-input);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      gap: 4px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .mode-btn.active-run {
-      background: var(--accent-run);
-      color: var(--accent-run-fg);
-    }
-
-    .mode-btn.active-calc {
-      background: var(--accent-calc);
-      color: var(--accent-calc-fg);
-    }
-
-    .mode-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .badge-run {
-      background: var(--accent-run-bg);
-      color: var(--accent-run);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .badge-calc {
-      background: var(--accent-calc-bg);
-      color: var(--accent-calc);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .mode-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-    }
-
-    .card-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .field-row {
-      margin-bottom: 12px;
-    }
-
-    .field-row:last-child {
-      margin-bottom: 0;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .input-group {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    input, select {
-      width: 100%;
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 0.92rem;
-      font-family: var(--font-mono);
-    }
-
-    select {
-      font-family: var(--font-sans);
-      width: auto;
-      min-width: 90px;
-    }
-
-    .nom-select {
-      min-width: 106px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-    }
-
-    .mm-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--accent-calc);
-      white-space: nowrap;
-    }
-
-    .pipe-summary {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .pipe-summary.warn-geom {
-      border-color: var(--warn-geom-border);
-      color: var(--warn-geom-text);
-      background: var(--warn-geom-bg);
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--border-focus);
-    }
-
-    input:disabled, select:disabled {
-      opacity: 0.68;
-      cursor: not-allowed;
-      background: var(--bg-disabled);
-      border-style: dashed;
-    }
-
-    input[readonly] {
-      background: var(--bg-disabled);
-      color: var(--accent-calc);
-      border-style: dashed;
-      cursor: default;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--accent-calc);
-      color: var(--accent-calc);
-    }
-
-    .btn-secondary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .install-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding: 12px 16px;
-      border-radius: var(--radius);
-      background: var(--install-bg);
-      border: 1px solid var(--install-border);
-    }
-
-    .install-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      max-width: 640px;
-    }
-
-    .install-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .install-hint {
-      font-size: 0.79rem;
-      color: var(--text-muted);
-    }
-
-    .install-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-install {
-      background: var(--accent-run);
-      color: var(--accent-run-fg);
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-install:hover {
-      filter: brightness(1.06);
-    }
-
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
-
-    .kpi-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .kpi-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      color: var(--text-main);
-    }
-
-    .kpi-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      margin-top: 2px;
-    }
-
-    .notice-box {
-      margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      background: var(--notice-bg);
-      border: 1px solid var(--notice-border);
-      color: var(--notice-text);
-    }
-
-    .target-card {
-      margin-top: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-    }
-
-    .target-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-
-    .app-footer {
-      margin-top: 16px;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 10px;
-      }
-      .input-group {
-        flex-wrap: wrap;
-      }
-      .input-group > select {
-        flex: 1 1 auto;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ILI Checklist">
+<link id="pwaManifest" rel="manifest">
+<link id="pwaAppleIcon" rel="apple-touch-icon">
+<title>ILI FIELD CHECKLIST v1.3.1 — Fran SaLou</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #21262d;
+    --border: #30363d;
+    --text: #f0f6fc;
+    --muted: #8b949e;
+    --accent: #f59e0b;
+    --accent-fg: #0d1117;
+    --ok: #10b981;
+    --danger: #ef4444;
+    --shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-2: #eef2f6;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #d97706;
+    --accent-fg: #ffffff;
+    --ok: #059669;
+    --danger: #dc2626;
+    --shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  [data-theme="amber"] {
+    --bg: #0c0904;
+    --surface: #171208;
+    --surface-2: #241b0c;
+    --border: #3d2e14;
+    --text: #fde68a;
+    --muted: #b48a46;
+    --accent: #f59e0b;
+    --accent-fg: #0c0904;
+    --ok: #84cc16;
+    --danger: #f87171;
+    --shadow: 0 4px 14px rgba(0,0,0,0.6);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 84px;
+    line-height: 1.4;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), #b45309);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-text span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .version-badge {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 4px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .progress-meta strong { color: var(--text); }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ok);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .tabs-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+  .tab-pill {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.2);
+  }
+  .tab-btn:not(.active) .tab-pill {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    margin: 0 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 10px 11px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  .duct-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .duct-row-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 520px) {
+    .duct-row-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .stepper button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    width: 32px;
+    height: 34px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .stepper span {
+    min-width: 34px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+  .btn-ok {
+    background: var(--ok);
+    color: #fff;
+    border-color: var(--ok);
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border-color: var(--danger);
+    padding: 7px 10px;
+  }
+  .module-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 8px;
+  }
+  .chip-toggle {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .chip-toggle.on {
+    border-color: var(--accent);
+    background: rgba(245, 158, 11, 0.14);
+  }
+  .summary-strip {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    font-size: 0.82rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 2px solid var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    font-weight: 900;
+    color: #fff;
+  }
+  .check-item.done .check-box {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+  .check-item.na .check-box {
+    border-style: dashed;
+    border-color: var(--muted);
+    color: var(--muted);
+    font-size: 0.65rem;
+  }
+  .check-body { flex: 1; min-width: 0; cursor: pointer; }
+  .check-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .check-item.done .check-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .check-item.na .check-title {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .na-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-left: 6px;
+    font-style: normal;
+  }
+  .check-meta {
+    font-size: 0.76rem;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+  .item-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .icon-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 7px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .icon-btn.na-active {
+    border-color: var(--muted);
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    z-index: 50;
+  }
+  .bottom-bar .btn { flex: 1; max-width: 340px; padding: 12px; }
+  .changelog li { font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; padding: 0; }
+    header, .tabs-nav, .bottom-bar, .no-print, .item-actions, .add-row { display: none !important; }
+    .tab-panel { display: block !important; }
+    #panel-0, #panel-6 { display: none !important; }
+    .print-header { display: block !important; }
+    .card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+    .check-box { border: 1.5px solid #000; color: #000; }
+  }
+  .print-header { display: none; margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+  .print-signs { display: none; }
+  @media print {
+    .print-signs {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 36px;
+      text-align: center;
+    }
+    .sign-line { border-top: 1px solid #000; padding-top: 6px; font-size: 0.85rem; }
+  }
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Encabezado principal con emblema SVG, versión, tema e idioma -->
-    <header class="top-header">
-      <div class="brand-lockup">
-        <div class="app-icon-badge" aria-hidden="true">
-          <svg class="app-icon-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Sección transversal de ducto -->
-            <circle cx="19" cy="20" r="13.5" stroke="var(--logo-ring)" stroke-width="2.4" />
-            <circle cx="19" cy="20" r="9.6" fill="var(--logo-core)" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="44 10" />
-            <!-- Líneas curvas de flujo hidráulico -->
-            <path d="M8.5 16.5C12.5 14 16.5 14 20.5 16.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M8.5 23.5C12.5 26 16.5 26 20.5 23.5" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Motivo geométrico estilizado de pig / hocico en esmeralda y celeste -->
-            <rect x="14.5" y="15.2" width="13.5" height="9.6" rx="4.8" fill="#10b981" stroke="#38bdf8" stroke-width="1.4" />
-            <circle cx="24.4" cy="18.6" r="1.15" fill="var(--logo-core)" />
-            <circle cx="24.4" cy="21.4" r="1.15" fill="var(--logo-core)" />
-            <path d="M29.8 17.4L33.2 20L29.8 22.6" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <div>
-          <div class="brand-row">
-            <div class="brand-title">PigFlow <span class="brand-by">by Fran SaLou</span></div>
-            <span class="version-pill" id="versionBadge">v1.0.14</span>
-          </div>
-          <div class="brand-sub" id="subtitleText">Simulación previa y cálculo de velocidad / volúmenes</div>
-        </div>
-      </div>
 
-      <div class="header-controls">
-        <button type="button" class="theme-btn" id="btnThemeToggle" aria-label="Cambiar tema">
-          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg id="iconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <span id="themeBtnLabel">Tema: Oscuro</span>
-        </button>
-        <div class="lang-group" aria-label="Idioma">
-          <button type="button" class="lang-btn active" data-lang="es">ES</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="pt">PT</button>
-        </div>
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 7h20M2 17h20"/>
+          <rect x="6" y="9" width="12" height="6" rx="2"/>
+          <path d="M4 9v6M20 9v6M10 9v6M14 9v6"/>
+        </svg>
       </div>
-    </header>
+      <div class="brand-text">
+        <h1 data-i18n="appTitle">ILI FIELD CHECKLIST</h1>
+        <span data-i18n="appSub">Control Pre-Campaña de Inspección de Ductos</span>
+      </div>
+    </div>
+    <span class="version-badge">v1.3.1</span>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span data-i18n="overallProgress">Progreso general de carga</span>
+      <span><strong id="progCount">0 / 0</strong> (<span id="progPct">0%</span>)</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</header>
 
-    <!-- Asistente de instalación PWA para Android / iOS / Escritorio -->
-    <div class="install-bar" id="installBar" role="region" aria-label="Instalación de aplicación">
-      <div class="install-info">
-        <div class="install-title" id="installTitle">Instalar PigFlow en el dispositivo</div>
-        <div class="install-hint" id="installHint">Agregá PigFlow a tu pantalla de inicio para abrirlo como app.</div>
-      </div>
-      <div class="install-actions">
-        <button type="button" class="btn-install hidden" id="btnInstallApp">Instalar app</button>
-        <button type="button" class="btn-secondary" id="btnInstallGuide">Cómo instalar</button>
+<nav class="tabs-nav" id="tabsNav"></nav>
+
+<main>
+  <div class="print-header" id="printHeader"></div>
+
+  <!-- TAB 1: OPERACIÓN -->
+  <section class="tab-panel active" id="panel-0">
+    <div class="card">
+      <h2 class="card-title" data-i18n="secOpData">Datos de la Campaña</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="lblClient">Cliente / Operadora</label>
+          <input type="text" id="opClient" placeholder="Ej. Pampa Energía / Tecpetrol">
+        </div>
+        <div class="field">
+          <label data-i18n="lblLocation">Locación / Yacimiento</label>
+          <input type="text" id="opLocation" placeholder="Ej. Rincón de los Sauces">
+        </div>
+        <div class="field">
+          <label data-i18n="lblDate">Fecha de Salida</label>
+          <input type="date" id="opDate">
+        </div>
+        <div class="field">
+          <label data-i18n="lblCrew">Cuadrilla / Móvil</label>
+          <input type="text" id="opCrew" placeholder="Ej. Unidad ILI-02">
+        </div>
       </div>
     </div>
 
-    <!-- Barra de pestañas -->
-    <nav class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn" id="tabRunData" role="tab">Corrida Activa</button>
-      <button type="button" class="tab-btn active" id="tabVolumes" role="tab">Volúmenes</button>
-    </nav>
-
-    <!-- Panel 1: Corrida Activa -->
-    <section class="panel hidden" id="panelRunData">
-      <div class="card">
-        <div class="card-title" id="runCardTitle">Parámetros registrados en la Corrida Activa</div>
-        <p id="runCardHint" style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">
-          Estos valores pertenecen al registro real de la corrida. En <strong>Modo Calculadora</strong> podés consultar escenarios sin alterar estos datos.
-        </p>
-        <div class="section-grid">
-          <div class="field-row">
-            <label for="runNominalIn" id="lblRunNominal">Nominal ducto NPS (4"–46")</label>
-            <div class="input-group">
-              <select id="runNominalIn" class="nom-select" style="width:100%"></select>
-              <span class="mm-chip" id="runOdReadout">OD: 355.60 mm</span>
-            </div>
-          </div>
-          <div class="field-row">
-            <label for="runWtMm" id="lblRunWt">Espesor pared WT (mm)</label>
-            <input type="number" id="runWtMm" value="7.92" step="0.01" min="0" />
-          </div>
-          <div class="field-row">
-            <label for="runIdMm" id="lblRunId">Diámetro interno ID calculado (mm)</label>
-            <input type="number" id="runIdMm" value="339.76" step="0.01" readonly />
-          </div>
-          <div class="field-row">
-            <label for="runLengthKm" id="lblRunLength">Largo de ducto (km)</label>
-            <input type="number" id="runLengthKm" value="25.0" step="0.1" min="0" />
-          </div>
-          <div class="field-row">
-            <label for="runFluid" id="lblRunFluid">Fluido</label>
-            <select id="runFluid" style="width:100%">
-              <option value="gas" selected id="optRunGas">Gas (condiciones base / estándar)</option>
-              <option value="liquid" id="optRunLiquid">Líquido</option>
-            </select>
-          </div>
-          <div class="field-row" id="runGasZRow">
-            <label for="runGasZ" id="lblRunGasZ">Factor de compresibilidad Z (Gas)</label>
-            <input type="number" id="runGasZ" value="0.90" step="0.01" min="0.2" max="1.5" />
-          </div>
-          <div class="field-row">
-            <label for="runPressure" id="lblRunPressure">Presión (bar)</label>
-            <div class="input-group">
-              <input type="number" id="runPressure" value="58.0" step="0.1" />
-              <select id="runPressureRef">
-                <option value="gauge" selected id="optRunGauge">Manom. (g)</option>
-                <option value="abs" id="optRunAbs">Absoluta (a)</option>
-              </select>
-            </div>
-          </div>
-          <div class="field-row">
-            <label for="runFlow" id="lblRunFlow">Caudal (m³/h)</label>
-            <input type="number" id="runFlow" value="85000" step="10" min="0" />
-          </div>
-          <div class="field-row">
-            <label for="runTemp" id="lblRunTemp">Temperatura (°C)</label>
-            <input type="number" id="runTemp" value="18.0" step="0.5" />
-          </div>
+    <div class="card">
+      <h2 class="card-title" data-i18n="secResp">Responsables de Control</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="lblAssembler">Responsable de Armado</label>
+          <input type="text" id="opAssembler" placeholder="Nombre y apellido">
+        </div>
+        <div class="field">
+          <label data-i18n="lblController">Controlador del Checklist</label>
+          <input type="text" id="opController" placeholder="Nombre y apellido">
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Panel 2: Volúmenes y Simulación -->
-    <section class="panel" id="panelVolumes">
-      <div class="mode-banner">
-        <div class="mode-switch" role="group" aria-label="Modo de operación en Volúmenes">
-          <button type="button" class="mode-btn" id="btnModeRun">Modo Corrida</button>
-          <button type="button" class="mode-btn active-calc" id="btnModeCalc">Modo Calculadora</button>
+    <div class="card">
+      <h2 class="card-title">
+        <span data-i18n="secDucts">Ductos, Pulgadas y Corridas</span>
+        <button type="button" class="btn btn-accent" id="addDuctBtn" style="padding:6px 10px;font-size:0.78rem;">+ <span data-i18n="btnAddDuct">Agregar Ducto</span></button>
+      </h2>
+      <div id="ductsList"></div>
+      <div class="summary-strip" id="ductsSummary"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title" data-i18n="secModules">Equipos a Utilizar en Campaña</h2>
+      <div class="module-chips" id="moduleChips"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EQUIPOS CONCATENADOS -->
+  <section class="tab-panel" id="panel-1">
+    <div id="equipContainer"></div>
+  </section>
+
+  <!-- TAB 3: HERRAMIENTAS -->
+  <section class="tab-panel" id="panel-2">
+    <div class="card" id="cat-tools"></div>
+  </section>
+
+  <!-- TAB 4: CONSUMIBLES -->
+  <section class="tab-panel" id="panel-3">
+    <div class="card" id="cat-consumables"></div>
+  </section>
+
+  <!-- TAB 5: EPP -->
+  <section class="tab-panel" id="panel-4">
+    <div class="card" id="cat-ppe"></div>
+  </section>
+
+  <!-- TAB 6: VEHÍCULO -->
+  <section class="tab-panel" id="panel-5">
+    <div class="card" id="cat-vehicle"></div>
+  </section>
+
+  <!-- TAB 7: CONFIG & REPORTE -->
+  <section class="tab-panel" id="panel-6">
+    <div class="card">
+      <h2 class="card-title" data-i18n="secAppearance">Idioma y Tema Visual</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label data-i18n="lblLang">Idioma de la Interfaz</label>
+          <select id="cfgLang">
+            <option value="es">Español (ES)</option>
+            <option value="en">English (EN)</option>
+            <option value="pt">Português (PT)</option>
+          </select>
         </div>
-
-        <div class="mode-status">
-          <span class="badge badge-calc" id="modeBadge">Modo Calculadora</span>
-          <span class="mode-desc" id="modeDesc">Consulta libre antes de correr: los cambios no modifican la corrida activa.</span>
-        </div>
-      </div>
-
-      <div class="actions-row">
-        <button type="button" class="btn-secondary" id="btnCopyFromRun">Copiar desde corrida activa</button>
-        <button type="button" class="btn-secondary" id="btnResetCalc">Restablecer simulación</button>
-      </div>
-
-      <div class="section-grid">
-        <!-- Tarjeta Geometría y Fluido -->
-        <div class="card">
-          <div class="card-title" id="cardPipeTitle">Tubería y Fluido</div>
-
-          <div class="field-row">
-            <label for="volFluid" id="lblVolFluid">Tipo de fluido</label>
-            <select id="volFluid" style="width:100%">
-              <option value="gas" selected id="optVolGas">Gas (Q en m³/h est. / std)</option>
-              <option value="liquid" id="optVolLiquid">Líquido (Q operativo)</option>
-            </select>
-          </div>
-
-          <div class="field-row">
-            <label for="volNominalSize" id="lblVolNominal">Nominal de ducto NPS (4" a 46")</label>
-            <div class="input-group">
-              <select id="volNominalSize" class="nom-select"></select>
-              <span class="mm-chip" id="nomMmReadout">OD: 355.60 mm</span>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <label for="volDiameter" id="lblVolDiameter">Diámetro externo OD (API 5L / ASME)</label>
-            <div class="input-group">
-              <input type="number" id="volDiameter" step="0.01" min="0.1" value="355.60" readonly />
-              <select id="volDiameterUnit">
-                <option value="mm" selected>mm</option>
-                <option value="in" id="optUnitIn">pulg (in)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row" id="wallRow">
-            <label for="volWallThickness" id="lblVolWall">Espesor de pared nominal (WT)</label>
-            <div class="input-group">
-              <input type="number" id="volWallThickness" step="0.01" min="0" value="7.92" />
-              <select id="volWallUnit">
-                <option value="mm" selected>mm</option>
-                <option value="in">in</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <label for="volPipeLength" id="lblVolLength">Largo de ducto</label>
-            <div class="input-group">
-              <input type="number" id="volPipeLength" step="0.1" min="0" value="25.0" />
-              <select id="volPipeLengthUnit">
-                <option value="km" selected>km</option>
-                <option value="m">m</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row" id="gasZRow">
-            <label for="volGasZ" id="lblVolGasZ">Factor de compresibilidad Z (Gas)</label>
-            <input type="number" id="volGasZ" step="0.01" min="0.2" max="1.5" value="0.90" />
-          </div>
-
-          <div class="pipe-summary" id="pipeGeomSummary">NPS 14" | OD: 355.60 mm (14.000") | WT: 7.92 mm | ID: 339.76 mm</div>
-        </div>
-
-        <!-- Tarjeta Parámetros de Proceso -->
-        <div class="card">
-          <div class="card-title">
-            <span id="cardSimTitle">Parámetros de Simulación / Consulta</span>
-            <span id="inputLockTag" style="font-size:0.74rem;color:var(--accent-calc)">EDITABLE</span>
-          </div>
-
-          <div class="field-row">
-            <label for="volPressure" id="lblVolPressure">Presión</label>
-            <div class="input-group">
-              <input type="number" id="volPressure" step="0.1" value="58.0" />
-              <select id="volPressureUnit">
-                <option value="bar" selected>bar</option>
-                <option value="kgcm2">kg/cm²</option>
-                <option value="psi">psi</option>
-              </select>
-              <select id="volPressureRef">
-                <option value="gauge" selected id="optVolGauge">Manom. (g)</option>
-                <option value="abs" id="optVolAbs">Absoluta (a)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <label for="volFlow" id="lblVolFlow">Caudal</label>
-            <div class="input-group">
-              <input type="number" id="volFlow" step="1" min="0" value="85000" />
-              <select id="volFlowUnit">
-                <option value="m3h" selected>m³/h</option>
-                <option value="m3d">m³/d</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <label for="volTemp" id="lblVolTemp">Temperatura</label>
-            <div class="input-group">
-              <input type="number" id="volTemp" step="0.5" value="18.0" />
-              <select id="volTempUnit">
-                <option value="C" selected>°C</option>
-                <option value="K">K</option>
-              </select>
-            </div>
-          </div>
+        <div class="field">
+          <label data-i18n="lblTheme">Tema de Pantalla</label>
+          <select id="cfgTheme">
+            <option value="dark">Oscuro Industrial</option>
+            <option value="light">Claro Galpón / Sol</option>
+            <option value="amber">Ámbar Nocturno</option>
+          </select>
         </div>
       </div>
+    </div>
 
-      <!-- KPIs Principales -->
-      <div class="card">
-        <div class="card-title" id="cardResultsTitle">Parámetros Resultantes (Vista Previa)</div>
-        <div class="results-grid">
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiVelLabel">Velocidad lineal</div>
-            <div class="kpi-value" id="resVelMs">-- m/s</div>
-            <div class="kpi-sub" id="resVelKmh">-- km/h</div>
-          </div>
+    <div class="card">
+      <h2 class="card-title" data-i18n="secSummary">Resumen por Rubro</h2>
+      <div id="summaryBreakdown"></div>
+    </div>
 
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiFlowLabel">Caudal real / operativo</div>
-            <div class="kpi-value" id="resFlowActual">-- m³/h</div>
-            <div class="kpi-sub" id="resArea">Área: -- m²</div>
-          </div>
-
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiVolLabel">Volumen ducto / desplazado</div>
-            <div class="kpi-value" id="resPipeVol">-- m³</div>
-            <div class="kpi-sub" id="resVolDay">1 h: -- m³ · 24 h: -- m³</div>
-          </div>
-
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiTransitLabel">Tiempo tránsito ducto</div>
-            <div class="kpi-value" id="resTransitTime">-- h</div>
-            <div class="kpi-sub" id="resTransitDetail">HH:MM: -- · Días: --</div>
-          </div>
-        </div>
-
-        <div class="notice-box" id="formulaNote">
-          Nota: En gas se aplica conversión de condiciones estándar (1.01325 bara, 15 °C / 288.15 K) a presión absoluta real (P_abs = P_man + 1.01325 bar si es manométrica) con factor Z. Con nominal (4"–46") se calcula ID = OD - 2·WT; en Manual el valor ingresado es ID directo.
-        </div>
+    <div class="card">
+      <h2 class="card-title" data-i18n="secBackup">Gestión de Datos</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn" id="btnUncheckAll" data-i18n="btnUncheck">Destildar todo (Nueva salida)</button>
+        <button type="button" class="btn" id="btnExportJson" data-i18n="btnExportJson">Exportar respaldo .JSON</button>
+        <button type="button" class="btn" id="btnImportJson" data-i18n="btnImportJson">Importar .JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;">
+        <button type="button" class="btn btn-danger" id="btnResetFactory" data-i18n="btnReset">Restaurar listas base</button>
       </div>
+    </div>
 
-      <!-- Cálculo Inverso -->
-      <div class="target-card">
-        <div class="card-title" id="cardTargetTitle">Cálculo Inverso — Caudal para Velocidad Objetivo</div>
-        <div class="target-grid">
-          <div class="field-row">
-            <label for="targetVel" id="lblTargetVel">Velocidad deseada</label>
-            <div class="input-group">
-              <input type="number" id="targetVel" step="0.1" min="0" value="4.0" />
-              <select id="targetVelUnit">
-                <option value="ms" selected>m/s</option>
-                <option value="kmh">km/h</option>
-              </select>
-            </div>
-          </div>
+    <div class="card">
+      <h2 class="card-title"><span>Historial de Versiones</span><span class="version-badge">v1.3.1</span></h2>
+      <ul class="changelog">
+        <li><strong>v1.3.1</strong> — Encabezado ampliado sin superposiciones, ícono de scraper en ducto y navegación entre solapas corregida.</li>
+        <li><strong>v1.3.0</strong> — Carga de múltiples ductos, selección de múltiples diámetros (4" a 36") y corridas por tramo con desglose en Solapa 2.</li>
+        <li><strong>v1.2.0</strong> — Responsable de armado, controlador del checklist, soporte ES/EN/PT y 3 temas visuales.</li>
+        <li><strong>v1.1.0</strong> — Estructura en 7 solapas operativas con equipos concatenados.</li>
+        <li><strong>v1.0.0</strong> — Prototipo inicial offline con exportación a WhatsApp y PDF.</li>
+      </ul>
+    </div>
+  </section>
 
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiReqActualLabel">Caudal operativo requerido</div>
-            <div class="kpi-value" id="resReqActual">-- m³/h</div>
-            <div class="kpi-sub" id="resReqActualDay">24 h: -- m³</div>
-          </div>
+  <div class="print-signs" id="printSigns"></div>
+</main>
 
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiReqInputLabel">Caudal de entrada requerido</div>
-            <div class="kpi-value" id="resReqInput">-- m³/h</div>
-            <div class="kpi-sub" id="resReqNote">Misma P, T, Z y diámetro</div>
-          </div>
+<div class="bottom-bar no-print">
+  <button type="button" class="btn btn-ok" id="btnWhatsapp">📲 <span data-i18n="btnWa">Copiar WhatsApp</span></button>
+  <button type="button" class="btn btn-accent" id="btnPrint">🖨️ <span data-i18n="btnPdf">Imprimir / PDF</span></button>
+</div>
 
-          <div class="kpi-box">
-            <div class="kpi-label" id="kpiTargetTransitLabel">Tiempo a velocidad objetivo</div>
-            <div class="kpi-value" id="resTargetTransit">-- h</div>
-            <div class="kpi-sub" id="resTargetTransitSub">HH:MM: --</div>
-          </div>
-        </div>
-      </div>
-    </section>
+<script>
+// Configuración PWA (Instalación como App móvil nativa y caché offline)
+(function setupPWA() {
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="112" fill="url(#g)"/>
+    <g fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M56 154h400M56 358h400"/>
+      <rect x="132" y="196" width="248" height="120" rx="34"/>
+      <path d="M96 196v120M416 196v120M214 196v120M298 196v120"/>
+    </g>
+  </svg>`;
+  const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+  const appleIcon = document.getElementById('pwaAppleIcon');
+  if (appleIcon) appleIcon.href = iconDataUrl;
 
-    <footer class="app-footer">
-      <span>PigFlow by Fran SaLou</span>
-      <span id="footerVersion">Versión v1.0.15</span>
-    </footer>
-  </div>
+  const manifestObj = {
+    name: 'ILI FIELD CHECKLIST — Fran SaLou',
+    short_name: 'ILI Checklist',
+    description: 'Control Pre-Campaña de Inspección de Ductos',
+    start_url: location.href.split('#')[0],
+    scope: location.href.substring(0, location.href.lastIndexOf('/') + 1),
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#0d1117',
+    theme_color: '#0d1117',
+    icons: [
+      { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+      { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+    ]
+  };
+  const manifestLink = document.getElementById('pwaManifest');
+  if (manifestLink) {
+    manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+  }
 
-  <script>
-    (function () {
-      "use strict";
-
-      /* =======================================================================
-         METADATOS Y CONSTANTES DE INGENIERÍA
-         ======================================================================= */
-      const APP_META = {
-        name: "PigFlow by Fran SaLou",
-        shortName: "PigFlow",
-        version: "v1.0.15",
-        releaseDate: "2026-12-03"
-      };
-
-      const STORAGE_KEY = "pigflow_fsl_state_v1_0_15";
-      const LEGACY_STORAGE_KEYS = [
-        "pigflow_fsl_state_v1_0_14",
-        "pigflow_fsl_state_v1_0_13",
-        "pigflow_fsl_state_v1_0_12"
-      ];
-      const STD_PRESSURE_BAR = 1.01325;
-      const STD_TEMP_K = 288.15;
-
-      // Tabla normalizada NPS / API 5L / ASME B36.10M (4" a 46") con OD estándar en mm y pulgadas
-      const PIPE_STANDARDS = [
-        { nps: 4, odIn: 4.500, odMm: 114.30 },
-        { nps: 5, odIn: 5.563, odMm: 141.30 },
-        { nps: 6, odIn: 6.625, odMm: 168.28 },
-        { nps: 8, odIn: 8.625, odMm: 219.08 },
-        { nps: 10, odIn: 10.750, odMm: 273.05 },
-        { nps: 12, odIn: 12.750, odMm: 323.85 },
-        { nps: 14, odIn: 14.000, odMm: 355.60 },
-        { nps: 16, odIn: 16.000, odMm: 406.40 },
-        { nps: 18, odIn: 18.000, odMm: 457.20 },
-        { nps: 20, odIn: 20.000, odMm: 508.00 },
-        { nps: 22, odIn: 22.000, odMm: 558.80 },
-        { nps: 24, odIn: 24.000, odMm: 609.60 },
-        { nps: 26, odIn: 26.000, odMm: 660.40 },
-        { nps: 28, odIn: 28.000, odMm: 711.20 },
-        { nps: 30, odIn: 30.000, odMm: 762.00 },
-        { nps: 32, odIn: 32.000, odMm: 812.80 },
-        { nps: 34, odIn: 34.000, odMm: 863.60 },
-        { nps: 36, odIn: 36.000, odMm: 914.40 },
-        { nps: 38, odIn: 38.000, odMm: 965.20 },
-        { nps: 40, odIn: 40.000, odMm: 1016.00 },
-        { nps: 42, odIn: 42.000, odMm: 1066.80 },
-        { nps: 44, odIn: 44.000, odMm: 1117.60 },
-        { nps: 46, odIn: 46.000, odMm: 1168.40 }
-      ];
-
-      const PIPE_STANDARDS_MAP = new Map(PIPE_STANDARDS.map((item) => [item.nps, item]));
-
-      function getPipeStandard(npsValue) {
-        const parsed = parseInt(npsValue, 10);
-        if (PIPE_STANDARDS_MAP.has(parsed)) {
-          return PIPE_STANDARDS_MAP.get(parsed);
-        }
-        if (Number.isFinite(parsed)) {
-          let closest = PIPE_STANDARDS[0];
-          let minDiff = Math.abs(parsed - closest.nps);
-          for (let i = 1; i < PIPE_STANDARDS.length; i += 1) {
-            const diff = Math.abs(parsed - PIPE_STANDARDS[i].nps);
-            if (diff < minDiff) {
-              minDiff = diff;
-              closest = PIPE_STANDARDS[i];
-            }
-          }
-          return closest;
-        }
-        return PIPE_STANDARDS_MAP.get(14);
-      }
-
-      const DEFAULT_RUN = {
-        nominalIn: 14,
-        wtMm: 7.92,
-        lengthKm: 25.0,
-        idMm: 339.76,
-        fluid: "gas",
-        gasZ: 0.90,
-        pressure: 58.0,
-        pressureRef: "gauge",
-        flow: 85000,
-        temp: 18.0
-      };
-
-      const DEFAULT_CALC = {
-        fluid: "gas",
-        nominalSize: "14",
-        diameter: 355.60,
-        diameterUnit: "mm",
-        wallThickness: 7.92,
-        wallUnit: "mm",
-        pipeLength: 25.0,
-        pipeLengthUnit: "km",
-        gasZ: 0.90,
-        pressure: 58.0,
-        pressureUnit: "bar",
-        pressureRef: "gauge",
-        flow: 85000,
-        flowUnit: "m3h",
-        temp: 18.0,
-        tempUnit: "C",
-        targetVel: 4.0,
-        targetVelUnit: "ms"
-      };
-
-      const I18N = {
-        es: {
-          subtitle: "Simulación previa y cálculo de velocidad / volúmenes",
-          tabRun: "Corrida Activa",
-          tabVolumes: "Volúmenes",
-          runCardTitle: "Parámetros registrados en la Corrida Activa",
-          runCardHint: "Estos valores pertenecen al registro real de la corrida. En <strong>Modo Calculadora</strong> podés consultar escenarios sin alterar estos datos.",
-          lblRunNominal: "Nominal ducto NPS (4\"–46\")",
-          lblRunWt: "Espesor pared WT (mm)",
-          lblRunLength: "Largo de ducto (km)",
-          lblRunId: "Diámetro interno ID calculado (mm)",
-          lblRunFluid: "Fluido",
-          optRunGas: "Gas (condiciones base / estándar)",
-          optRunLiquid: "Líquido",
-          lblRunGasZ: "Factor de compresibilidad Z (Gas)",
-          lblRunPressure: "Presión (bar)",
-          optGauge: "Manom. (g)",
-          optAbs: "Absoluta (a)",
-          lblRunFlow: "Caudal (m³/h)",
-          lblRunTemp: "Temperatura (°C)",
-          btnModeRun: "Modo Corrida",
-          btnModeCalc: "Modo Calculadora",
-          descRun: "Vinculado a la corrida activa: parámetros tomados de la corrida.",
-          descCalc: "Consulta libre antes de correr: los cambios no modifican la corrida activa.",
-          tagLinked: "VINCULADO A CORRIDA",
-          tagEditable: "EDITABLE",
-          btnCopyFromRun: "Copiar desde corrida activa",
-          btnResetCalc: "Restablecer simulación",
-          cardPipeTitle: "Tubería y Fluido",
-          lblVolFluid: "Tipo de fluido",
-          optVolGas: "Gas (Q en m³/h est. / std)",
-          optVolLiquid: "Líquido (Q operativo)",
-          lblVolNominal: "Nominal de ducto NPS (4\" a 46\")",
-          lblVolDiameterOd: "Diámetro externo OD (API 5L / ASME)",
-          lblVolDiameterId: "Diámetro interno ID (manual)",
-          optUnitIn: "pulg (in)",
-          lblVolWall: "Espesor de pared nominal (WT)",
-          lblVolLength: "Largo de ducto",
-          lblVolGasZ: "Factor de compresibilidad Z (Gas)",
-          cardSimTitle: "Parámetros de Simulación / Consulta",
-          lblVolPressure: "Presión",
-          lblVolFlow: "Caudal",
-          lblVolTemp: "Temperatura",
-          cardResultsTitle: "Parámetros Resultantes (Vista Previa)",
-          cardTargetTitle: "Cálculo Inverso — Caudal para Velocidad Objetivo",
-          lblTargetVel: "Velocidad deseada",
-          kpiReqActualLabel: "Caudal operativo requerido",
-          kpiReqInputLabel: "Caudal de entrada requerido",
-          kpiTargetTransitLabel: "Tiempo a velocidad objetivo",
-          reqSameCond: "Misma P, T, Z y diámetro",
-          kpiVelLabel: "Velocidad lineal",
-          kpiFlowLabel: "Caudal real / operativo",
-          kpiVolLabel: "Volumen ducto / desplazado",
-          kpiTransitLabel: "Tiempo tránsito ducto",
-          areaPrefix: "Área",
-          daysLabel: "Días",
-          invalidGeomWarn: "Advertencia: 2·WT ≥ OD (diámetro interno inválido)",
-          invalidPressWarn: "Presión absoluta ≤ 0 bar",
-          formulaNote: "Nota: En gas se aplica conversión de condiciones estándar (1.01325 bara, 15 °C / 288.15 K) a presión absoluta real (P_abs = P_man + 1.01325 bar si es manométrica) con factor Z. Los diámetros nominales NPS (4\"–46\") usan OD estándar API 5L / ASME B36.10M (ID = OD - 2·WT); en Manual el valor ingresado es ID directo.",
-          footerLabel: "Versión",
-          optManual: "Manual",
-          themeDark: "Tema: Oscuro",
-          themeLight: "Tema: Claro",
-          themeSwitchToLight: "Cambiar a tema claro",
-          themeSwitchToDark: "Cambiar a tema oscuro",
-          installTitle: "Instalar PigFlow en el dispositivo",
-          installHintDefault: "Usá \"Instalar app\" o el menú del navegador (Agregar a pantalla principal).",
-          installHintIos: "En Safari: tocá Compartir (↑) y elegí \"Agregar a inicio\".",
-          installHintStandalone: "PigFlow ya está ejecutándose como aplicación instalada.",
-          installHintFile: "En archivos locales (file://) o vistas previas, usá el menú del navegador o serví por HTTPS (ej. GitHub Pages) para PWA completa.",
-          btnInstallApp: "Instalar app",
-          btnInstallGuide: "Cómo instalar",
-          guideAndroid: "Android (Chrome / Samsung Internet): tocá el menú ⋮ y elegí \"Instalar aplicación\" o \"Agregar a pantalla principal\".",
-          guideIos: "iPhone / iPad (Safari): tocá el botón Compartir y luego \"Agregar a inicio\".",
-          guideDesktop: "Escritorio (Chrome / Edge): usá el botón \"Instalar app\" o el ícono de instalación en la barra de direcciones."
-        },
-        en: {
-          subtitle: "Pre-run simulation and velocity / volume calculation",
-          tabRun: "Active Run",
-          tabVolumes: "Volumes",
-          runCardTitle: "Active Run Recorded Parameters",
-          runCardHint: "These values belong to the actual run log. In <strong>Calculator Mode</strong> you can test scenarios without altering this data.",
-          lblRunNominal: "Nominal pipe NPS (4\"–46\")",
-          lblRunWt: "Wall thickness WT (mm)",
-          lblRunLength: "Pipeline length (km)",
-          lblRunId: "Calculated internal diameter ID (mm)",
-          lblRunFluid: "Fluid",
-          optRunGas: "Gas (base / standard conditions)",
-          optRunLiquid: "Liquid",
-          lblRunGasZ: "Compressibility factor Z (Gas)",
-          lblRunPressure: "Pressure (bar)",
-          optGauge: "Gauge (g)",
-          optAbs: "Absolute (a)",
-          lblRunFlow: "Flow Rate (m³/h)",
-          lblRunTemp: "Temperature (°C)",
-          btnModeRun: "Run Mode",
-          btnModeCalc: "Calculator Mode",
-          descRun: "Linked to active run: parameters loaded from run data.",
-          descCalc: "Free pre-run check: changes do not modify active run data.",
-          tagLinked: "LINKED TO RUN",
-          tagEditable: "EDITABLE",
-          btnCopyFromRun: "Copy from active run",
-          btnResetCalc: "Reset simulation",
-          cardPipeTitle: "Pipeline & Fluid",
-          lblVolFluid: "Fluid type",
-          optVolGas: "Gas (Q in std m³/h)",
-          optVolLiquid: "Liquid (actual Q)",
-          lblVolNominal: "Nominal pipe size NPS (4\" to 46\")",
-          lblVolDiameterOd: "Outer diameter OD (API 5L / ASME)",
-          lblVolDiameterId: "Internal diameter ID (manual)",
-          optUnitIn: "in",
-          lblVolWall: "Nominal wall thickness (WT)",
-          lblVolLength: "Pipeline length",
-          lblVolGasZ: "Compressibility factor Z (Gas)",
-          cardSimTitle: "Simulation / Query Parameters",
-          lblVolPressure: "Pressure",
-          lblVolFlow: "Flow rate",
-          lblVolTemp: "Temperature",
-          cardResultsTitle: "Calculated Parameters (Preview)",
-          cardTargetTitle: "Reverse Calc — Flow for Target Velocity",
-          lblTargetVel: "Target velocity",
-          kpiReqActualLabel: "Required operating flow",
-          kpiReqInputLabel: "Required input flow",
-          kpiTargetTransitLabel: "Time at target velocity",
-          reqSameCond: "Same P, T, Z & diameter",
-          kpiVelLabel: "Linear velocity",
-          kpiFlowLabel: "Actual / operating flow",
-          kpiVolLabel: "Linefill / displaced volume",
-          kpiTransitLabel: "Pipeline transit time",
-          areaPrefix: "Area",
-          daysLabel: "Days",
-          invalidGeomWarn: "Warning: 2·WT ≥ OD (invalid internal diameter)",
-          invalidPressWarn: "Absolute pressure ≤ 0 bar",
-          formulaNote: "Note: For gas, standard conditions (1.01325 bara, 15 °C / 288.15 K) are converted to actual absolute pressure (P_abs = P_gauge + 1.01325 bar when gauge) using Z factor. Nominal NPS sizes (4\"–46\") use API 5L / ASME B36.10M standard OD (ID = OD - 2·WT); Manual uses direct ID.",
-          footerLabel: "Version",
-          optManual: "Manual",
-          themeDark: "Theme: Dark",
-          themeLight: "Theme: Light",
-          themeSwitchToLight: "Switch to light theme",
-          themeSwitchToDark: "Switch to dark theme",
-          installTitle: "Install PigFlow on your device",
-          installHintDefault: "Tap \"Install app\" or use the browser menu (Add to Home Screen).",
-          installHintIos: "In Safari: tap Share (↑) and choose \"Add to Home Screen\".",
-          installHintStandalone: "PigFlow is already running as an installed app.",
-          installHintFile: "For local files (file://) or previews, use the browser menu or host over HTTPS (e.g. GitHub Pages) for full PWA support.",
-          btnInstallApp: "Install app",
-          btnInstallGuide: "How to install",
-          guideAndroid: "Android (Chrome / Samsung Internet): open menu ⋮ and tap \"Install app\" or \"Add to Home screen\".",
-          guideIos: "iPhone / iPad (Safari): tap Share and then \"Add to Home Screen\".",
-          guideDesktop: "Desktop (Chrome / Edge): click \"Install app\" or the install icon in the address bar."
-        },
-        pt: {
-          subtitle: "Simulação prévia e cálculo de velocidade / volumes",
-          tabRun: "Corrida Ativa",
-          tabVolumes: "Volumes",
-          runCardTitle: "Parâmetros registrados na Corrida Ativa",
-          runCardHint: "Estes valores pertencem ao registro real da corrida. No <strong>Modo Calculadora</strong> você pode testar cenários sem alterar estes dados.",
-          lblRunNominal: "Nominal duto NPS (4\"–46\")",
-          lblRunWt: "Espessura parede WT (mm)",
-          lblRunLength: "Comprimento do duto (km)",
-          lblRunId: "Diâmetro interno ID calculado (mm)",
-          lblRunFluid: "Fluido",
-          optRunGas: "Gás (condições base / padrão)",
-          optRunLiquid: "Líquido",
-          lblRunGasZ: "Fator de compressibilidade Z (Gás)",
-          lblRunPressure: "Pressão (bar)",
-          optGauge: "Manom. (g)",
-          optAbs: "Absoluta (a)",
-          lblRunFlow: "Vazão (m³/h)",
-          lblRunTemp: "Temperatura (°C)",
-          btnModeRun: "Modo Corrida",
-          btnModeCalc: "Modo Calculadora",
-          descRun: "Vinculado à corrida ativa: parâmetros carregados da corrida.",
-          descCalc: "Consulta livre antes da corrida: alterações não modificam a corrida ativa.",
-          tagLinked: "VINCULADO À CORRIDA",
-          tagEditable: "EDITÁVEL",
-          btnCopyFromRun: "Copiar da corrida ativa",
-          btnResetCalc: "Redefinir simulação",
-          cardPipeTitle: "Tubulação e Fluido",
-          lblVolFluid: "Tipo de fluido",
-          optVolGas: "Gás (Q em m³/h std)",
-          optVolLiquid: "Líquido (Q operacional)",
-          lblVolNominal: "Nominal do duto NPS (4\" a 46\")",
-          lblVolDiameterOd: "Diâmetro externo OD (API 5L / ASME)",
-          lblVolDiameterId: "Diâmetro interno ID (manual)",
-          optUnitIn: "pol (in)",
-          lblVolWall: "Espessura de parede nominal (WT)",
-          lblVolLength: "Comprimento do duto",
-          lblVolGasZ: "Fator de compressibilidade Z (Gás)",
-          cardSimTitle: "Parâmetros de Simulação / Consulta",
-          lblVolPressure: "Pressão",
-          lblVolFlow: "Vazão",
-          lblVolTemp: "Temperatura",
-          cardResultsTitle: "Parâmetros Resultantes (Prévia)",
-          cardTargetTitle: "Cálculo Inverso — Vazão para Velocidade Alvo",
-          lblTargetVel: "Velocidade desejada",
-          kpiReqActualLabel: "Vazão operacional necessária",
-          kpiReqInputLabel: "Vazão de entrada necessária",
-          kpiTargetTransitLabel: "Tempo na velocidade alvo",
-          reqSameCond: "Mesma P, T, Z e diâmetro",
-          kpiVelLabel: "Velocidade linear",
-          kpiFlowLabel: "Vazão real / operacional",
-          kpiVolLabel: "Volume duto / deslocado",
-          kpiTransitLabel: "Tempo trânsito duto",
-          areaPrefix: "Área",
-          daysLabel: "Dias",
-          invalidGeomWarn: "Aviso: 2·WT ≥ OD (diâmetro interno inválido)",
-          invalidPressWarn: "Pressão absoluta ≤ 0 bar",
-          formulaNote: "Nota: Para gás, aplica-se a conversão das condições padrão (1,01325 bara, 15 °C / 288,15 K) para pressão absoluta real (P_abs = P_man + 1,01325 bar se manométrica) com fator Z. Os diâmetros nominais NPS (4\"–46\") usam OD padrão API 5L / ASME B36.10M (ID = OD - 2·WT); em Manual o valor é ID direto.",
-          footerLabel: "Versão",
-          optManual: "Manual",
-          themeDark: "Tema: Escuro",
-          themeLight: "Tema: Claro",
-          themeSwitchToLight: "Mudar para tema claro",
-          themeSwitchToDark: "Mudar para tema escuro",
-          installTitle: "Instalar PigFlow no dispositivo",
-          installHintDefault: "Toque em \"Instalar app\" ou use o menu do navegador (Adicionar à tela inicial).",
-          installHintIos: "No Safari: toque em Compartilhar (↑) e escolha \"Adicionar à Tela de Início\".",
-          installHintStandalone: "PigFlow já está sendo executado como aplicativo instalado.",
-          installHintFile: "Em arquivos locais (file://) ou prévias, use o menu do navegador ou publique em HTTPS (ex.: GitHub Pages) para PWA completa.",
-          btnInstallApp: "Instalar app",
-          btnInstallGuide: "Como instalar",
-          guideAndroid: "Android (Chrome / Samsung Internet): abra o menu ⋮ e toque em \"Instalar aplicativo\" ou \"Adicionar à tela inicial\".",
-          guideIos: "iPhone / iPad (Safari): toque em Compartilhar e depois em \"Adicionar à Tela de Início\".",
-          guideDesktop: "Computador (Chrome / Edge): clique em \"Instalar app\" ou no ícone de instalação na barra de endereços."
-        }
-      };
-
-      /* =======================================================================
-         ESTADO DE LA APLICACIÓN Y REFERENCIAS DOM
-         ======================================================================= */
-      const state = {
-        mode: "calc",
-        lang: "es",
-        theme: "dark",
-        runData: { ...DEFAULT_RUN },
-        calcDraft: { ...DEFAULT_CALC }
-      };
-
-      const prevUnits = {
-        diameterUnit: "mm",
-        wallUnit: "mm",
-        pipeLengthUnit: "km",
-        pressureUnit: "bar",
-        flowUnit: "m3h",
-        tempUnit: "C",
-        targetVelUnit: "ms"
-      };
-
-      let isHydrating = false;
-      let deferredInstallPrompt = null;
-      let manifestBlobUrl = null;
-      let swBlobUrl = null;
-      let pwaIconsDataUrl = { icon192: "", icon512: "" };
-
-      const els = {
-        metaThemeColor: document.getElementById("metaThemeColor"),
-        metaAppleStatusBar: document.getElementById("metaAppleStatusBar"),
-        pwaManifestLink: document.getElementById("pwaManifestLink"),
-        appleTouchIconLink: document.getElementById("appleTouchIconLink"),
-        installBar: document.getElementById("installBar"),
-        installTitle: document.getElementById("installTitle"),
-        installHint: document.getElementById("installHint"),
-        btnInstallApp: document.getElementById("btnInstallApp"),
-        btnInstallGuide: document.getElementById("btnInstallGuide"),
-        versionBadge: document.getElementById("versionBadge"),
-        subtitleText: document.getElementById("subtitleText"),
-        footerVersion: document.getElementById("footerVersion"),
-        btnThemeToggle: document.getElementById("btnThemeToggle"),
-        themeBtnLabel: document.getElementById("themeBtnLabel"),
-        iconSun: document.getElementById("iconSun"),
-        iconMoon: document.getElementById("iconMoon"),
-        tabRunData: document.getElementById("tabRunData"),
-        tabVolumes: document.getElementById("tabVolumes"),
-        panelRunData: document.getElementById("panelRunData"),
-        panelVolumes: document.getElementById("panelVolumes"),
-        runCardTitle: document.getElementById("runCardTitle"),
-        runCardHint: document.getElementById("runCardHint"),
-        lblRunNominal: document.getElementById("lblRunNominal"),
-        lblRunWt: document.getElementById("lblRunWt"),
-        lblRunLength: document.getElementById("lblRunLength"),
-        lblRunId: document.getElementById("lblRunId"),
-        lblRunFluid: document.getElementById("lblRunFluid"),
-        optRunGas: document.getElementById("optRunGas"),
-        optRunLiquid: document.getElementById("optRunLiquid"),
-        lblRunGasZ: document.getElementById("lblRunGasZ"),
-        runGasZRow: document.getElementById("runGasZRow"),
-        runGasZ: document.getElementById("runGasZ"),
-        lblRunPressure: document.getElementById("lblRunPressure"),
-        optRunGauge: document.getElementById("optRunGauge"),
-        optRunAbs: document.getElementById("optRunAbs"),
-        runPressureRef: document.getElementById("runPressureRef"),
-        lblRunFlow: document.getElementById("lblRunFlow"),
-        lblRunTemp: document.getElementById("lblRunTemp"),
-        runNominalIn: document.getElementById("runNominalIn"),
-        runOdReadout: document.getElementById("runOdReadout"),
-        runWtMm: document.getElementById("runWtMm"),
-        runLengthKm: document.getElementById("runLengthKm"),
-        runIdMm: document.getElementById("runIdMm"),
-        runFluid: document.getElementById("runFluid"),
-        runPressure: document.getElementById("runPressure"),
-        runFlow: document.getElementById("runFlow"),
-        runTemp: document.getElementById("runTemp"),
-        btnModeRun: document.getElementById("btnModeRun"),
-        btnModeCalc: document.getElementById("btnModeCalc"),
-        modeBadge: document.getElementById("modeBadge"),
-        modeDesc: document.getElementById("modeDesc"),
-        inputLockTag: document.getElementById("inputLockTag"),
-        btnCopyFromRun: document.getElementById("btnCopyFromRun"),
-        btnResetCalc: document.getElementById("btnResetCalc"),
-        cardPipeTitle: document.getElementById("cardPipeTitle"),
-        lblVolFluid: document.getElementById("lblVolFluid"),
-        optVolGas: document.getElementById("optVolGas"),
-        optVolLiquid: document.getElementById("optVolLiquid"),
-        lblVolNominal: document.getElementById("lblVolNominal"),
-        volNominalSize: document.getElementById("volNominalSize"),
-        nomMmReadout: document.getElementById("nomMmReadout"),
-        lblVolDiameter: document.getElementById("lblVolDiameter"),
-        optUnitIn: document.getElementById("optUnitIn"),
-        lblVolWall: document.getElementById("lblVolWall"),
-        wallRow: document.getElementById("wallRow"),
-        volWallThickness: document.getElementById("volWallThickness"),
-        volWallUnit: document.getElementById("volWallUnit"),
-        lblVolLength: document.getElementById("lblVolLength"),
-        volPipeLength: document.getElementById("volPipeLength"),
-        volPipeLengthUnit: document.getElementById("volPipeLengthUnit"),
-        lblVolGasZ: document.getElementById("lblVolGasZ"),
-        pipeGeomSummary: document.getElementById("pipeGeomSummary"),
-        cardSimTitle: document.getElementById("cardSimTitle"),
-        lblVolPressure: document.getElementById("lblVolPressure"),
-        optVolGauge: document.getElementById("optVolGauge"),
-        optVolAbs: document.getElementById("optVolAbs"),
-        volPressureRef: document.getElementById("volPressureRef"),
-        lblVolFlow: document.getElementById("lblVolFlow"),
-        lblVolTemp: document.getElementById("lblVolTemp"),
-        cardResultsTitle: document.getElementById("cardResultsTitle"),
-        kpiVelLabel: document.getElementById("kpiVelLabel"),
-        kpiFlowLabel: document.getElementById("kpiFlowLabel"),
-        kpiVolLabel: document.getElementById("kpiVolLabel"),
-        kpiTransitLabel: document.getElementById("kpiTransitLabel"),
-        formulaNote: document.getElementById("formulaNote"),
-        volFluid: document.getElementById("volFluid"),
-        volDiameter: document.getElementById("volDiameter"),
-        volDiameterUnit: document.getElementById("volDiameterUnit"),
-        volGasZ: document.getElementById("volGasZ"),
-        gasZRow: document.getElementById("gasZRow"),
-        volPressure: document.getElementById("volPressure"),
-        volPressureUnit: document.getElementById("volPressureUnit"),
-        volFlow: document.getElementById("volFlow"),
-        volFlowUnit: document.getElementById("volFlowUnit"),
-        volTemp: document.getElementById("volTemp"),
-        volTempUnit: document.getElementById("volTempUnit"),
-        resVelMs: document.getElementById("resVelMs"),
-        resVelKmh: document.getElementById("resVelKmh"),
-        resFlowActual: document.getElementById("resFlowActual"),
-        resArea: document.getElementById("resArea"),
-        resPipeVol: document.getElementById("resPipeVol"),
-        resVolDay: document.getElementById("resVolDay"),
-        resTransitTime: document.getElementById("resTransitTime"),
-        resTransitDetail: document.getElementById("resTransitDetail"),
-        cardTargetTitle: document.getElementById("cardTargetTitle"),
-        lblTargetVel: document.getElementById("lblTargetVel"),
-        kpiReqActualLabel: document.getElementById("kpiReqActualLabel"),
-        kpiReqInputLabel: document.getElementById("kpiReqInputLabel"),
-        kpiTargetTransitLabel: document.getElementById("kpiTargetTransitLabel"),
-        targetVel: document.getElementById("targetVel"),
-        targetVelUnit: document.getElementById("targetVelUnit"),
-        resReqActual: document.getElementById("resReqActual"),
-        resReqActualDay: document.getElementById("resReqActualDay"),
-        resReqInput: document.getElementById("resReqInput"),
-        resReqNote: document.getElementById("resReqNote"),
-        resTargetTransit: document.getElementById("resTargetTransit"),
-        resTargetTransitSub: document.getElementById("resTargetTransitSub")
-      };
-
-      /* =======================================================================
-         SOPORTE PWA: ÍCONOS DESDE CANVAS, MANIFEST BLOB Y SERVICE WORKER
-         ======================================================================= */
-      function isIosDevice() {
-        const ua = window.navigator.userAgent || "";
-        const iPadOs = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
-        return /iPad|iPhone|iPod/i.test(ua) || iPadOs;
-      }
-
-      function isStandaloneDisplay() {
-        return (
-          window.matchMedia("(display-mode: standalone)").matches ||
-          window.navigator.standalone === true
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    const swCode = `
+      const CACHE = 'ili-checklist-pwa-v131';
+      self.addEventListener('install', e => {
+        e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).then(() => self.skipWaiting()));
+      });
+      self.addEventListener('activate', e => {
+        e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+      });
+      self.addEventListener('fetch', e => {
+        if (e.request.method !== 'GET') return;
+        e.respondWith(
+          fetch(e.request).then(res => {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(e.request, copy));
+            return res;
+          }).catch(() => caches.match(e.request))
         );
-      }
-
-      function isHttpOrHttpsContext() {
-        return window.location.protocol === "http:" || window.location.protocol === "https:";
-      }
-
-      function renderAppIconDataUrl(size) {
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return "";
-
-          const isLight = state.theme === "light";
-          const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-          if (isLight) {
-            bgGrad.addColorStop(0, "#e0f2fe");
-            bgGrad.addColorStop(1, "#d1fae5");
-          } else {
-            bgGrad.addColorStop(0, "#0f172a");
-            bgGrad.addColorStop(1, "#112438");
-          }
-
-          const radius = size * 0.22;
-          ctx.beginPath();
-          ctx.moveTo(radius, 0);
-          ctx.lineTo(size - radius, 0);
-          ctx.quadraticCurveTo(size, 0, size, radius);
-          ctx.lineTo(size, size - radius);
-          ctx.quadraticCurveTo(size, size, size - radius, size);
-          ctx.lineTo(radius, size);
-          ctx.quadraticCurveTo(0, size, 0, size - radius);
-          ctx.lineTo(0, radius);
-          ctx.quadraticCurveTo(0, 0, radius, 0);
-          ctx.closePath();
-          ctx.fillStyle = bgGrad;
-          ctx.fill();
-
-          const cx = size * 0.47;
-          const cy = size * 0.5;
-          const outerR = size * 0.34;
-          const innerR = size * 0.24;
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-          ctx.strokeStyle = isLight ? "#334155" : "#94a3b8";
-          ctx.lineWidth = Math.max(2, size * 0.055);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-          ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
-          ctx.fill();
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.5, size * 0.035);
-          ctx.stroke();
-
-          // Líneas de flujo superiores e inferiores
-          ctx.beginPath();
-          ctx.moveTo(cx - size * 0.25, cy - size * 0.09);
-          ctx.quadraticCurveTo(cx - size * 0.08, cy - size * 0.16, cx + size * 0.06, cy - size * 0.09);
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.5, size * 0.042);
-          ctx.lineCap = "round";
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(cx - size * 0.25, cy + size * 0.09);
-          ctx.quadraticCurveTo(cx - size * 0.08, cy + size * 0.16, cx + size * 0.06, cy + size * 0.09);
-          ctx.strokeStyle = "#10b981";
-          ctx.stroke();
-
-          // Cuerpo geométrico del pig en verde esmeralda
-          const pigW = size * 0.34;
-          const pigH = size * 0.24;
-          const pigX = cx - size * 0.09;
-          const pigY = cy - pigH / 2;
-          const pigR = pigH / 2;
-
-          ctx.beginPath();
-          ctx.roundRect(pigX, pigY, pigW, pigH, pigR);
-          ctx.fillStyle = "#10b981";
-          ctx.fill();
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.5, size * 0.032);
-          ctx.stroke();
-
-          // Detalles frontales del pig y flecha de flujo
-          ctx.fillStyle = isLight ? "#ffffff" : "#121b28";
-          ctx.beginPath();
-          ctx.arc(pigX + pigW * 0.74, cy - pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
-          ctx.arc(pigX + pigW * 0.74, cy + pigH * 0.18, Math.max(1.2, size * 0.025), 0, Math.PI * 2);
-          ctx.fill();
-
-          const arrowX = size * 0.75;
-          ctx.beginPath();
-          ctx.moveTo(arrowX, cy - size * 0.07);
-          ctx.lineTo(arrowX + size * 0.085, cy);
-          ctx.lineTo(arrowX, cy + size * 0.07);
-          ctx.strokeStyle = "#38bdf8";
-          ctx.lineWidth = Math.max(1.8, size * 0.045);
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-          ctx.stroke();
-
-          return canvas.toDataURL("image/png");
-        } catch (e) {
-          return "";
-        }
-      }
-
-      function registerDynamicManifest() {
-        try {
-          pwaIconsDataUrl.icon192 = renderAppIconDataUrl(192);
-          pwaIconsDataUrl.icon512 = renderAppIconDataUrl(512);
-
-          if (pwaIconsDataUrl.icon192 && els.appleTouchIconLink) {
-            els.appleTouchIconLink.href = pwaIconsDataUrl.icon192;
-          }
-
-          const icons = [];
-          if (pwaIconsDataUrl.icon192) {
-            icons.push({
-              src: pwaIconsDataUrl.icon192,
-              sizes: "192x192",
-              type: "image/png",
-              purpose: "any maskable"
-            });
-          }
-          if (pwaIconsDataUrl.icon512) {
-            icons.push({
-              src: pwaIconsDataUrl.icon512,
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "any maskable"
-            });
-          }
-
-          const bgColor = state.theme === "light" ? "#f1f5f9" : "#0b111a";
-          const themeColor = state.theme === "light" ? "#0284c7" : "#0b111a";
-
-          const manifestObj = {
-            name: `${APP_META.name} — ${APP_META.version}`,
-            short_name: APP_META.shortName,
-            description: I18N[state.lang].subtitle,
-            start_url: isHttpOrHttpsContext() ? window.location.href : "./",
-            scope: isHttpOrHttpsContext() ? new URL("./", window.location.href).href : "./",
-            display: "standalone",
-            orientation: "any",
-            background_color: bgColor,
-            theme_color: themeColor,
-            icons
-          };
-
-          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-          const nextUrl = URL.createObjectURL(blob);
-          if (manifestBlobUrl) {
-            URL.revokeObjectURL(manifestBlobUrl);
-          }
-          manifestBlobUrl = nextUrl;
-          if (els.pwaManifestLink) {
-            els.pwaManifestLink.href = manifestBlobUrl;
-          }
-        } catch (e) {
-          // Evitar fallos en entornos restringidos
-        }
-      }
-
-      function registerSafeServiceWorker() {
-        if (!isHttpOrHttpsContext() || !("serviceWorker" in navigator)) return;
-        try {
-          const swCode = `
-            const CACHE_NAME = "pigflow-fsl-cache-v1_0_15";
-            self.addEventListener("install", (event) => {
-              self.skipWaiting();
-            });
-            self.addEventListener("activate", (event) => {
-              event.waitUntil(
-                caches.keys().then((keys) =>
-                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-                ).then(() => self.clients.claim())
-              );
-            });
-            self.addEventListener("fetch", (event) => {
-              if (event.request.method !== "GET") return;
-              const url = new URL(event.request.url);
-              if (url.origin !== self.location.origin) return;
-              event.respondWith(
-                caches.match(event.request).then((cached) => {
-                  const networkFetch = fetch(event.request)
-                    .then((response) => {
-                      if (response && response.status === 200) {
-                        const clone = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-                      }
-                      return response;
-                    })
-                    .catch(() => cached);
-                  return cached || networkFetch;
-                })
-              );
-            });
-          `;
-          const blob = new Blob([swCode], { type: "application/javascript" });
-          swBlobUrl = URL.createObjectURL(blob);
-          navigator.serviceWorker.register(swBlobUrl).catch(() => {});
-        } catch (e) {
-          // Ignorar si el origen o el entorno bloquea Service Workers desde Blob
-        }
-      }
-
-      function updateInstallHelperUi() {
-        const t = I18N[state.lang];
-        if (!els.installBar) return;
-
-        els.installTitle.textContent = t.installTitle;
-        els.btnInstallApp.textContent = t.btnInstallApp;
-        els.btnInstallGuide.textContent = t.btnInstallGuide;
-
-        if (isStandaloneDisplay()) {
-          els.btnInstallApp.classList.add("hidden");
-          els.installHint.textContent = t.installHintStandalone;
-          return;
-        }
-
-        if (deferredInstallPrompt) {
-          els.btnInstallApp.classList.remove("hidden");
-          els.installHint.textContent = t.installHintDefault;
-          return;
-        }
-
-        els.btnInstallApp.classList.add("hidden");
-        if (isIosDevice()) {
-          els.installHint.textContent = t.installHintIos;
-        } else if (!isHttpOrHttpsContext()) {
-          els.installHint.textContent = t.installHintFile;
-        } else {
-          els.installHint.textContent = t.installHintDefault;
-        }
-      }
-
-      /* =======================================================================
-         UTILIDADES NUMÉRICAS Y CONVERSIONES DE UNIDADES
-         ======================================================================= */
-      function parseNum(raw, fallback) {
-        if (raw === "" || raw === null || raw === undefined) return fallback;
-        const n = Number(raw);
-        return Number.isFinite(n) ? n : fallback;
-      }
-
-      function toMeters(val, unit) {
-        return unit === "in" ? val * 0.0254 : val / 1000;
-      }
-
-      function fromMeters(meters, unit) {
-        return unit === "in" ? meters / 0.0254 : meters * 1000;
-      }
-
-      function toLengthMeters(val, unit) {
-        return unit === "km" ? val * 1000 : val;
-      }
-
-      function toBar(val, unit) {
-        if (unit === "kgcm2") return val * 0.980665;
-        if (unit === "psi") return val * 0.0689476;
-        return val;
-      }
-
-      function fromBar(barVal, unit) {
-        if (unit === "kgcm2") return barVal / 0.980665;
-        if (unit === "psi") return barVal / 0.0689476;
-        return barVal;
-      }
-
-      function toBarAbs(val, unit, ref) {
-        const barVal = toBar(val, unit);
-        return ref === "abs" ? barVal : barVal + STD_PRESSURE_BAR;
-      }
-
-      function toKelvin(val, unit) {
-        return unit === "K" ? val : val + 273.15;
-      }
-
-      function toM3PerHour(val, unit) {
-        return unit === "m3d" ? val / 24 : val;
-      }
-
-      function formatDuration(hours, daysWord) {
-        if (!Number.isFinite(hours) || hours <= 0) {
-          return { main: "-- h", sub: `HH:MM: -- · ${daysWord}: --` };
-        }
-        const totalMinutes = Math.round(hours * 60);
-        const hh = Math.floor(totalMinutes / 60);
-        const mm = totalMinutes % 60;
-        const days = hours / 24;
-        return {
-          main: `${hours.toFixed(2)} h`,
-          sub: `HH:MM: ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} · ${daysWord}: ${days.toFixed(2)}`
-        };
-      }
-
-      /* =======================================================================
-         POBLADO DE SELECTORES Y PERSISTENCIA SEGURA
-         ======================================================================= */
-      function populateNominalSelects() {
-        const manualLabel = I18N[state.lang].optManual;
-        const buildOptions = (selectEl, includeManual, desiredValue) => {
-          const frag = document.createDocumentFragment();
-          PIPE_STANDARDS.forEach(({ nps, odIn, odMm }) => {
-            const opt = document.createElement("option");
-            opt.value = String(nps);
-            const odInStr = nps <= 12 ? ` / ${odIn.toFixed(3)}"` : "";
-            opt.textContent = `${nps}" (OD ${odMm.toFixed(1)} mm${odInStr})`;
-            frag.appendChild(opt);
-          });
-          if (includeManual) {
-            const mOpt = document.createElement("option");
-            mOpt.value = "manual";
-            mOpt.textContent = manualLabel;
-            frag.appendChild(mOpt);
-          }
-          selectEl.textContent = "";
-          selectEl.appendChild(frag);
-
-          const hasDesired = Array.from(selectEl.options).some((o) => o.value === desiredValue);
-          selectEl.value = hasDesired ? desiredValue : "14";
-        };
-
-        const volTarget = isHydrating
-          ? (state.calcDraft.nominalSize || "14")
-          : (els.volNominalSize.value || "14");
-        const runTarget = isHydrating
-          ? String(state.runData.nominalIn || 14)
-          : (els.runNominalIn.value || "14");
-
-        buildOptions(els.volNominalSize, true, volTarget);
-        buildOptions(els.runNominalIn, false, runTarget);
-      }
-
-      function syncRunGeometryFields() {
-        const std = getPipeStandard(els.runNominalIn.value);
-        const wt = Math.max(0, parseNum(els.runWtMm.value, 0));
-        const odMm = std.odMm;
-        const idMm = Math.max(0, odMm - 2 * wt);
-        els.runOdReadout.textContent = `OD: ${odMm.toFixed(2)} mm (${std.odIn.toFixed(3)}")`;
-        els.runIdMm.value = idMm.toFixed(2);
-        els.runGasZRow.classList.toggle("hidden", els.runFluid.value !== "gas");
-      }
-
-      function saveState() {
-        if (isHydrating) return;
-        try {
-          const std = getPipeStandard(els.runNominalIn.value);
-          const wtMm = Math.max(0, parseNum(els.runWtMm.value, state.runData.wtMm));
-          const idMm = Math.max(0, std.odMm - 2 * wtMm);
-
-          state.runData = {
-            nominalIn: std.nps,
-            wtMm,
-            lengthKm: Math.max(0, parseNum(els.runLengthKm.value, state.runData.lengthKm)),
-            idMm: parseFloat(idMm.toFixed(2)),
-            fluid: els.runFluid.value,
-            gasZ: Math.min(1.5, Math.max(0.2, parseNum(els.runGasZ.value, state.runData.gasZ))),
-            pressure: parseNum(els.runPressure.value, state.runData.pressure),
-            pressureRef: els.runPressureRef.value || "gauge",
-            flow: Math.max(0, parseNum(els.runFlow.value, state.runData.flow)),
-            temp: parseNum(els.runTemp.value, state.runData.temp)
-          };
-
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-              appVersion: APP_META.version,
-              releaseDate: APP_META.releaseDate,
-              mode: state.mode,
-              lang: state.lang,
-              theme: state.theme,
-              runData: state.runData,
-              calcDraft: state.calcDraft
-            })
-          );
-        } catch (e) {
-          // Ignorar errores de almacenamiento restringido
-        }
-      }
-
-      function loadState() {
-        try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            for (let i = 0; i < LEGACY_STORAGE_KEYS.length; i += 1) {
-              raw = localStorage.getItem(LEGACY_STORAGE_KEYS[i]);
-              if (raw) break;
-            }
-          }
-          if (!raw) return;
-          const saved = JSON.parse(raw);
-          if (!saved || typeof saved !== "object") return;
-
-          if (saved.mode === "run" || saved.mode === "calc") state.mode = saved.mode;
-          if (I18N[saved.lang]) state.lang = saved.lang;
-          if (saved.theme === "dark" || saved.theme === "light") state.theme = saved.theme;
-
-          if (saved.runData && typeof saved.runData === "object") {
-            const runStd = getPipeStandard(saved.runData.nominalIn);
-            state.runData = {
-              ...DEFAULT_RUN,
-              ...saved.runData,
-              nominalIn: runStd.nps
-            };
-          }
-
-          if (saved.calcDraft && typeof saved.calcDraft === "object") {
-            const draft = { ...DEFAULT_CALC, ...saved.calcDraft };
-            if (draft.nominalSize !== "manual") {
-              const draftStd = getPipeStandard(draft.nominalSize);
-              draft.nominalSize = String(draftStd.nps);
-              const dUnit = draft.diameterUnit === "in" ? "in" : "mm";
-              draft.diameterUnit = dUnit;
-              draft.diameter = parseFloat(
-                fromMeters(draftStd.odMm / 1000, dUnit).toFixed(dUnit === "in" ? 3 : 2)
-              );
-            }
-            state.calcDraft = draft;
-          }
-        } catch (e) {
-          // Mantener valores por defecto si el JSON almacenado es inválido
-        }
-      }
-
-      function applyRunDataToInputs() {
-        const std = getPipeStandard(state.runData.nominalIn);
-        els.runNominalIn.value = String(std.nps);
-        els.runWtMm.value = state.runData.wtMm ?? 7.92;
-        els.runLengthKm.value = state.runData.lengthKm ?? 25.0;
-        els.runFluid.value = state.runData.fluid || "gas";
-        els.runGasZ.value = state.runData.gasZ ?? 0.90;
-        els.runPressure.value = state.runData.pressure ?? 58.0;
-        els.runPressureRef.value = state.runData.pressureRef || "gauge";
-        els.runFlow.value = state.runData.flow ?? 85000;
-        els.runTemp.value = state.runData.temp ?? 18.0;
-        syncRunGeometryFields();
-      }
-
-      function getRunSnapshot() {
-        const std = getPipeStandard(els.runNominalIn.value);
-        const wtMm = Math.max(0, parseNum(els.runWtMm.value, 7.92));
-        return {
-          fluid: els.runFluid.value,
-          nominalSize: String(std.nps),
-          diameter: parseFloat(std.odMm.toFixed(2)),
-          diameterUnit: "mm",
-          wallThickness: wtMm,
-          wallUnit: "mm",
-          pipeLength: Math.max(0, parseNum(els.runLengthKm.value, 25.0)),
-          pipeLengthUnit: "km",
-          gasZ: Math.min(1.5, Math.max(0.2, parseNum(els.runGasZ.value, 0.90))),
-          pressure: parseNum(els.runPressure.value, 58.0),
-          pressureUnit: "bar",
-          pressureRef: els.runPressureRef.value || "gauge",
-          flow: Math.max(0, parseNum(els.runFlow.value, 85000)),
-          flowUnit: "m3h",
-          temp: parseNum(els.runTemp.value, 18.0),
-          tempUnit: "C",
-          targetVel: Math.max(0, parseNum(els.targetVel.value, 4.0)),
-          targetVelUnit: els.targetVelUnit.value || "ms"
-        };
-      }
-
-      function syncPrevUnitsFromDom() {
-        prevUnits.diameterUnit = els.volDiameterUnit.value;
-        prevUnits.wallUnit = els.volWallUnit.value;
-        prevUnits.pipeLengthUnit = els.volPipeLengthUnit.value;
-        prevUnits.pressureUnit = els.volPressureUnit.value;
-        prevUnits.flowUnit = els.volFlowUnit.value;
-        prevUnits.tempUnit = els.volTempUnit.value;
-        prevUnits.targetVelUnit = els.targetVelUnit.value;
-      }
-
-      function updateDiameterFieldState() {
-        const t = I18N[state.lang];
-        const isManual = els.volNominalSize.value === "manual";
-        els.lblVolDiameter.textContent = isManual ? t.lblVolDiameterId : t.lblVolDiameterOd;
-        els.volDiameter.readOnly = !isManual;
-      }
-
-      function applyValuesToVolumeInputs(data) {
-        els.volFluid.value = data.fluid;
-        els.volNominalSize.value = data.nominalSize || "14";
-        els.volDiameter.value = data.diameter;
-        els.volDiameterUnit.value = data.diameterUnit;
-        els.volWallThickness.value = data.wallThickness ?? 7.92;
-        els.volWallUnit.value = data.wallUnit || "mm";
-        els.volPipeLength.value = data.pipeLength ?? 25.0;
-        els.volPipeLengthUnit.value = data.pipeLengthUnit || "km";
-        els.volGasZ.value = data.gasZ ?? 0.90;
-        els.volPressure.value = data.pressure;
-        els.volPressureUnit.value = data.pressureUnit;
-        els.volPressureRef.value = data.pressureRef || "gauge";
-        els.volFlow.value = data.flow;
-        els.volFlowUnit.value = data.flowUnit;
-        els.volTemp.value = data.temp;
-        els.volTempUnit.value = data.tempUnit;
-        els.targetVel.value = data.targetVel ?? 4.0;
-        els.targetVelUnit.value = data.targetVelUnit || "ms";
-        els.gasZRow.classList.toggle("hidden", data.fluid !== "gas");
-        syncPrevUnitsFromDom();
-        updateDiameterFieldState();
-      }
-
-      function readVolumeInputsToCalcDraft() {
-        state.calcDraft = {
-          fluid: els.volFluid.value,
-          nominalSize: els.volNominalSize.value,
-          diameter: parseNum(els.volDiameter.value, state.calcDraft.diameter),
-          diameterUnit: els.volDiameterUnit.value,
-          wallThickness: Math.max(0, parseNum(els.volWallThickness.value, state.calcDraft.wallThickness)),
-          wallUnit: els.volWallUnit.value,
-          pipeLength: Math.max(0, parseNum(els.volPipeLength.value, state.calcDraft.pipeLength)),
-          pipeLengthUnit: els.volPipeLengthUnit.value,
-          gasZ: Math.min(1.5, Math.max(0.2, parseNum(els.volGasZ.value, state.calcDraft.gasZ))),
-          pressure: parseNum(els.volPressure.value, state.calcDraft.pressure),
-          pressureUnit: els.volPressureUnit.value,
-          pressureRef: els.volPressureRef.value,
-          flow: Math.max(0, parseNum(els.volFlow.value, state.calcDraft.flow)),
-          flowUnit: els.volFlowUnit.value,
-          temp: parseNum(els.volTemp.value, state.calcDraft.temp),
-          tempUnit: els.volTempUnit.value,
-          targetVel: Math.max(0, parseNum(els.targetVel.value, state.calcDraft.targetVel)),
-          targetVelUnit: els.targetVelUnit.value
-        };
-      }
-
-      /* =======================================================================
-         TEMA, IDIOMA Y MODO DE OPERACIÓN
-         ======================================================================= */
-      function applyTheme(theme) {
-        state.theme = theme === "light" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", state.theme);
-        const isLight = state.theme === "light";
-
-        if (els.metaThemeColor) {
-          els.metaThemeColor.setAttribute("content", isLight ? "#0284c7" : "#0b111a");
-        }
-        if (els.metaAppleStatusBar) {
-          els.metaAppleStatusBar.setAttribute("content", isLight ? "default" : "black-translucent");
-        }
-
-        const t = I18N[state.lang];
-        els.themeBtnLabel.textContent = isLight ? t.themeLight : t.themeDark;
-        const actionHint = isLight ? t.themeSwitchToDark : t.themeSwitchToLight;
-        els.btnThemeToggle.setAttribute("aria-label", actionHint);
-        els.btnThemeToggle.setAttribute("title", actionHint);
-        els.iconSun.classList.toggle("hidden", isLight);
-        els.iconMoon.classList.toggle("hidden", !isLight);
-
-        if (!isHydrating) {
-          registerDynamicManifest();
-        }
-      }
-
-      function updateModeTexts() {
-        const t = I18N[state.lang];
-        const isRun = state.mode === "run";
-        els.modeBadge.textContent = isRun ? t.btnModeRun : t.btnModeCalc;
-        els.modeDesc.textContent = isRun ? t.descRun : t.descCalc;
-        els.inputLockTag.textContent = isRun ? t.tagLinked : t.tagEditable;
-      }
-
-      function applyLanguageTexts() {
-        const t = I18N[state.lang];
-        document.documentElement.lang = state.lang;
-        document.title = `${APP_META.name} — ${APP_META.version}`;
-        populateNominalSelects();
-
-        els.versionBadge.textContent = APP_META.version;
-        els.subtitleText.textContent = t.subtitle;
-        els.tabRunData.textContent = t.tabRun;
-        els.tabVolumes.textContent = t.tabVolumes;
-
-        els.runCardTitle.textContent = t.runCardTitle;
-        els.runCardHint.innerHTML = t.runCardHint;
-        els.lblRunNominal.textContent = t.lblRunNominal;
-        els.lblRunWt.textContent = t.lblRunWt;
-        els.lblRunLength.textContent = t.lblRunLength;
-        els.lblRunId.textContent = t.lblRunId;
-        els.lblRunFluid.textContent = t.lblRunFluid;
-        els.optRunGas.textContent = t.optRunGas;
-        els.optRunLiquid.textContent = t.optRunLiquid;
-        els.lblRunGasZ.textContent = t.lblRunGasZ;
-        els.lblRunPressure.textContent = t.lblRunPressure;
-        els.optRunGauge.textContent = t.optGauge;
-        els.optRunAbs.textContent = t.optAbs;
-        els.lblRunFlow.textContent = t.lblRunFlow;
-        els.lblRunTemp.textContent = t.lblRunTemp;
-
-        els.btnModeRun.textContent = t.btnModeRun;
-        els.btnModeCalc.textContent = t.btnModeCalc;
-        els.btnCopyFromRun.textContent = t.btnCopyFromRun;
-        els.btnResetCalc.textContent = t.btnResetCalc;
-
-        els.cardPipeTitle.textContent = t.cardPipeTitle;
-        els.lblVolFluid.textContent = t.lblVolFluid;
-        els.optVolGas.textContent = t.optVolGas;
-        els.optVolLiquid.textContent = t.optVolLiquid;
-        els.lblVolNominal.textContent = t.lblVolNominal;
-        updateDiameterFieldState();
-        els.optUnitIn.textContent = t.optUnitIn;
-        els.lblVolWall.textContent = t.lblVolWall;
-        els.lblVolLength.textContent = t.lblVolLength;
-        els.lblVolGasZ.textContent = t.lblVolGasZ;
-
-        els.cardSimTitle.textContent = t.cardSimTitle;
-        els.lblVolPressure.textContent = t.lblVolPressure;
-        els.optVolGauge.textContent = t.optGauge;
-        els.optVolAbs.textContent = t.optAbs;
-        els.lblVolFlow.textContent = t.lblVolFlow;
-        els.lblVolTemp.textContent = t.lblVolTemp;
-
-        els.cardResultsTitle.textContent = t.cardResultsTitle;
-        els.cardTargetTitle.textContent = t.cardTargetTitle;
-        els.lblTargetVel.textContent = t.lblTargetVel;
-        els.kpiReqActualLabel.textContent = t.kpiReqActualLabel;
-        els.kpiReqInputLabel.textContent = t.kpiReqInputLabel;
-        els.kpiTargetTransitLabel.textContent = t.kpiTargetTransitLabel;
-        els.resReqNote.textContent = t.reqSameCond;
-        els.kpiVelLabel.textContent = t.kpiVelLabel;
-        els.kpiFlowLabel.textContent = t.kpiFlowLabel;
-        els.kpiVolLabel.textContent = t.kpiVolLabel;
-        els.kpiTransitLabel.textContent = t.kpiTransitLabel;
-        els.formulaNote.textContent = t.formulaNote;
-        els.footerVersion.textContent = `${t.footerLabel} ${APP_META.version}`;
-
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.lang === state.lang);
+      });
+    `;
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  }
+})();
+
+const STORAGE_KEY = 'ili_field_checklist_v131';
+const DIAMETERS = ['4"','6"','8"','10"','12"','14"','16"','18"','20"','22"','24"','26"','28"','30"','32"','34"','36"'];
+
+const I18N = {
+  es: {
+    appTitle: 'ILI FIELD CHECKLIST',
+    appSub: 'Control Pre-Campaña • Fran SaLou',
+    overallProgress: 'Progreso general de carga',
+    tabs: ['1. Operación','2. Equipos','3. Herramientas','4. Consumibles','5. EPP','6. Vehículo','7. Config'],
+    secOpData: 'Datos de la Campaña',
+    lblClient: 'Cliente / Operadora',
+    lblLocation: 'Locación / Yacimiento',
+    lblDate: 'Fecha de Salida',
+    lblCrew: 'Cuadrilla / Móvil',
+    secResp: 'Responsables de Control',
+    lblAssembler: 'Responsable de Armado',
+    lblController: 'Controlador del Checklist',
+    secDucts: 'Ductos, Pulgadas y Corridas',
+    btnAddDuct: 'Agregar Ducto',
+    secModules: 'Equipos a Utilizar en Campaña',
+    secAppearance: 'Idioma y Tema Visual',
+    lblLang: 'Idioma de la Interfaz',
+    lblTheme: 'Tema de Pantalla',
+    secSummary: 'Resumen por Rubro',
+    secBackup: 'Gestión de Datos',
+    btnUncheck: 'Destildar todo (Nueva salida)',
+    btnExportJson: 'Exportar respaldo .JSON',
+    btnImportJson: 'Importar .JSON',
+    btnReset: 'Restaurar listas base',
+    btnWa: 'Copiar WhatsApp',
+    btnPdf: 'Imprimir / PDF',
+    addPlaceholder: 'Agregar ítem personalizado...',
+    btnAdd: 'Sumar',
+    totalRuns: 'Total corridas:',
+    activeDiams: 'Diámetros activos:',
+    copiedWa: '¡Parte copiado al portapapeles para WhatsApp!'
+  },
+  en: {
+    appTitle: 'ILI FIELD CHECKLIST',
+    appSub: 'Pre-Campaign Pipeline Control • Fran SaLou',
+    overallProgress: 'Overall loading progress',
+    tabs: ['1. Operation','2. Equipment','3. Hand Tools','4. Consumables','5. PPE','6. Vehicle','7. Settings'],
+    secOpData: 'Campaign Details',
+    lblClient: 'Client / Operator',
+    lblLocation: 'Location / Field',
+    lblDate: 'Departure Date',
+    lblCrew: 'Crew / Unit',
+    secResp: 'Control Personnel',
+    lblAssembler: 'Prepared By',
+    lblController: 'Checklist Controller',
+    secDucts: 'Pipelines, Diameters & Runs',
+    btnAddDuct: 'Add Pipeline',
+    secModules: 'Equipment Modules for Campaign',
+    secAppearance: 'Language & Visual Theme',
+    lblLang: 'Interface Language',
+    lblTheme: 'Display Theme',
+    secSummary: 'Category Breakdown',
+    secBackup: 'Data Management',
+    btnUncheck: 'Uncheck all (New run)',
+    btnExportJson: 'Export .JSON backup',
+    btnImportJson: 'Import .JSON',
+    btnReset: 'Reset default lists',
+    btnWa: 'Copy WhatsApp',
+    btnPdf: 'Print / PDF',
+    addPlaceholder: 'Add custom item...',
+    btnAdd: 'Add',
+    totalRuns: 'Total runs:',
+    activeDiams: 'Active diameters:',
+    copiedWa: 'Report copied to clipboard for WhatsApp!'
+  },
+  pt: {
+    appTitle: 'ILI FIELD CHECKLIST',
+    appSub: 'Controle Pré-Campanha de Dutos • Fran SaLou',
+    overallProgress: 'Progresso geral de carga',
+    tabs: ['1. Operação','2. Equipamentos','3. Ferramentas','4. Consumíveis','5. EPI','6. Veículo','7. Config'],
+    secOpData: 'Dados da Campanha',
+    lblClient: 'Cliente / Operadora',
+    lblLocation: 'Locação / Campo',
+    lblDate: 'Data de Saída',
+    lblCrew: 'Equipe / Viatura',
+    secResp: 'Responsáveis pelo Controle',
+    lblAssembler: 'Responsável pela Montagem',
+    lblController: 'Controlador do Checklist',
+    secDucts: 'Dutos, Polegadas e Corridas',
+    btnAddDuct: 'Adicionar Duto',
+    secModules: 'Equipamentos da Campanha',
+    secAppearance: 'Idioma e Tema Visual',
+    lblLang: 'Idioma da Interface',
+    lblTheme: 'Tema de Tela',
+    secSummary: 'Resumo por Categoria',
+    secBackup: 'Gestão de Dados',
+    btnUncheck: 'Desmarcar tudo (Nova saída)',
+    btnExportJson: 'Exportar backup .JSON',
+    btnImportJson: 'Importar .JSON',
+    btnReset: 'Restaurar listas padrão',
+    btnWa: 'Copiar WhatsApp',
+    btnPdf: 'Imprimir / PDF',
+    addPlaceholder: 'Adicionar item personalizado...',
+    btnAdd: 'Adicionar',
+    totalRuns: 'Total de corridas:',
+    activeDiams: 'Diâmetros ativos:',
+    copiedWa: 'Relatório copiado para o WhatsApp!'
+  }
+};
+
+const MODULES_DEF = [
+  { id: 'clean', label: 'Limpieza (Cleaning)', byDiam: true, items: ['Cuerpo Scraper de Limpieza {D}', 'Copas cónicas poliuretano {D} (x4)', 'Discos guía poliuretano {D} (x4)', 'Cepillos circulares / láminas {D}', 'Bumper / nariz amortiguadora {D}'] },
+  { id: 'cal', label: 'Calibración (Gauging)', byDiam: true, items: ['Cuerpo Scraper Calibrador {D}', 'Placas calibradoras aluminio {D} (x2)', 'Discos soporte placa {D}', 'Kit bulonería y arandelas {D}'] },
+  { id: 'geo', label: 'Geométrico / Caliper', byDiam: true, items: ['Herramienta Geométrica / Caliper {D}', 'Brazos sensores / dedos repuesto {D}', 'Odómetros y ruedas repuesto {D}', 'Batería principal Geométrico + respaldo'] },
+  { id: 'mfl', label: 'MFL / Magnético', byDiam: true, items: ['Herramienta MFL {D}', 'Cepillos magnéticos / zapatas {D}', 'Odómetros MFL + resortes repuesto', 'Pack de baterías MFL + cargador', 'Laptop descarga + cables interfaz'] },
+  { id: 'agm', label: 'Tracking / AGM / Pingers', byDiam: false, items: ['Transmisores (Pingers) + soporte magnético', 'Baterías Alcalinas / Litio para Pingers', 'Receptores / Geófonos de superficie (AGM)', 'Antenas y cables de geófono', 'GPS de mano / sincronizador horario'] },
+  { id: 'trap', label: 'Trampas / Lanzadora', byDiam: true, items: ['Bandeja de carga / extracción {D}', 'Empujador / pértiga de carga {D}', 'Manómetro calibrado c/ certificado', 'Válvulas aguja y acoples rápidos'] }
+];
+
+const DEFAULT_CATS = {
+  tools: [
+    'Juego llaves combinadas y de golpe',
+    'Llave torquímetro calibrada + tubos',
+    'Barretas / palancas de fuerza (x2)',
+    'Eslingas certificadas y grilletes',
+    'Tecles / aparejos a cadena',
+    'Detector portátil de gases (Explosímetro)',
+    'Linternas antiexplosivas (ATEX)',
+    'Calibre Vernier y cinta métrica',
+    'Pinza amperométrica / tester digital'
+  ],
+  consumables: [
+    'Trapos industriales / estopa (bolsa)',
+    'Limpiador / solvente dieléctrico en aerosol',
+    'Grasa siliconada y grasa grafitada',
+    'Cinta aisladora, Teflon y cinta duct tape',
+    'Precintos plásticos reforzados (varios)',
+    'O-rings y sellos de repuesto',
+    'Pilas AA / AAA / 9V de respaldo',
+    'Marcadores indelebles y etiquetas de identificación'
+  ],
+  ppe: [
+    'Cascos de seguridad con barbijo',
+    'Lentes de seguridad claros y oscuros',
+    'Guantes de vaqueta / impacto',
+    'Guantes de nitrilo descartables (caja)',
+    'Protección auditiva (copa y endoaural)',
+    'Indumentaria ignífuga (mameluco / camisa y pantalón)',
+    'Botines de seguridad dieléctricos',
+    'Arnés de seguridad con doble cabo de vida',
+    'Botiquín de primeros auxilios completo',
+    'Matafuego ABC vigente (10 kg)'
+  ],
+  vehicle: [
+    'Nivel de aceite, refrigerante y líquido de frenos',
+    'Rueda de auxilio inflada + llave cruz y crique',
+    'Bidón de combustible auxiliar homologado',
+    'Eslinga de remolque y grilletes',
+    'Botiquín vehicular, balizas y chaleco reflectivo',
+    'Cédula verde/azul, VTV y seguro vigente',
+    'Habilitación de ingreso a yacimiento / operadora',
+    'Radio VHF base/handy con frecuencias cargadas',
+    'Sistema de monitoreo satelital / GPS operativo'
+  ]
+};
+
+function createDefaultState() {
+  const checked = {};
+  const na = {};
+  const notes = {};
+  const edits = {};
+  const custom = { equip: [], equipGroups: {}, tools: [], consumables: [], ppe: [], vehicle: [] };
+  return {
+    activeTab: 0,
+    lang: 'es',
+    theme: 'dark',
+    op: {
+      client: '',
+      location: '',
+      date: new Date().toISOString().slice(0, 10),
+      crew: '',
+      assembler: '',
+      controller: ''
+    },
+    ducts: [
+      { id: 'd1', name: 'Ducto Principal', diam: '12"', runs: 1 }
+    ],
+    modules: { clean: true, cal: true, geo: false, mfl: false, agm: true, trap: true },
+    checked,
+    na,
+    notes,
+    edits,
+    custom
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    const mergedCustom = Object.assign({}, def.custom, parsed.custom);
+    if (!mergedCustom.equipGroups) mergedCustom.equipGroups = {};
+    return Object.assign(def, parsed, {
+      na: Object.assign({}, def.na, parsed.na),
+      edits: Object.assign({}, def.edits, parsed.edits),
+      notes: Object.assign({}, def.notes, parsed.notes),
+      checked: Object.assign({}, def.checked, parsed.checked),
+      custom: mergedCustom
+    });
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function getItemText(id, fallbackText) {
+  return (state.edits && state.edits[id] !== undefined) ? state.edits[id] : fallbackText;
+}
+
+function isItemResolved(id) {
+  return !!(state.checked[id] || (state.na && state.na[id]));
+}
+
+function getActiveDiameters() {
+  const set = new Set();
+  state.ducts.forEach(d => { if (d.diam) set.add(d.diam); });
+  return Array.from(set);
+}
+
+function buildEquipGroups() {
+  const diams = getActiveDiameters();
+  const groups = [];
+  const customGroups = (state.custom && state.custom.equipGroups) || {};
+
+  const mapGroupItems = (gKey, baseItems) => {
+    const extra = (customGroups[gKey] || []).map((txt, idx) => {
+      const id = `eqg_${gKey}_c_${idx}`;
+      return {
+        id,
+        text: getItemText(id, txt),
+        isCustom: true,
+        customGroupKey: gKey,
+        customIdx: idx
+      };
+    });
+    return baseItems.concat(extra);
+  };
+
+  MODULES_DEF.forEach(mod => {
+    if (!state.modules[mod.id]) return;
+    if (mod.byDiam) {
+      diams.forEach(d => {
+        const dKey = d.replace(/[^0-9]/g, '');
+        const gKey = `${mod.id}_${dKey}`;
+        const base = mod.items.map((txt, idx) => {
+          const id = `eq_${mod.id}_${dKey}_${idx}`;
+          return { id, text: getItemText(id, txt.replace(/\{D\}/g, d)), isCustom: false };
         });
+        groups.push({
+          key: gKey,
+          title: `${mod.label} — ${d}`,
+          items: mapGroupItems(gKey, base)
+        });
+      });
+    } else {
+      const gKey = mod.id;
+      const base = mod.items.map((txt, idx) => {
+        const id = `eq_${mod.id}_${idx}`;
+        return { id, text: getItemText(id, txt), isCustom: false };
+      });
+      groups.push({
+        key: gKey,
+        title: mod.label,
+        items: mapGroupItems(gKey, base)
+      });
+    }
+  });
+  return groups;
+}
 
-        applyTheme(state.theme);
-        updateModeTexts();
-        updateInstallHelperUi();
-        if (!isHydrating) {
-          registerDynamicManifest();
-        }
-      }
+function getCategoryItems(catKey) {
+  const base = (DEFAULT_CATS[catKey] || []).map((text, idx) => {
+    const id = `${catKey}_${idx}`;
+    return { id, text: getItemText(id, text), isCustom: false };
+  });
+  const extra = (state.custom[catKey] || []).map((text, idx) => {
+    const id = `${catKey}_c_${idx}`;
+    return { id, text: getItemText(id, text), isCustom: true, customIdx: idx };
+  });
+  return base.concat(extra);
+}
 
-      function applyModeState(newMode) {
-        state.mode = newMode === "run" ? "run" : "calc";
-        const isRun = state.mode === "run";
+function getAllCheckableIds() {
+  const ids = [];
+  buildEquipGroups().forEach(g => g.items.forEach(it => ids.push(it.id)));
+  (state.custom.equip || []).forEach((_, idx) => ids.push(`equip_c_${idx}`));
+  ['tools', 'consumables', 'ppe', 'vehicle'].forEach(cat => {
+    getCategoryItems(cat).forEach(it => ids.push(it.id));
+  });
+  return ids;
+}
 
-        els.btnModeRun.classList.toggle("active-run", isRun);
-        els.btnModeCalc.classList.toggle("active-calc", !isRun);
+function getTabCounts() {
+  const equipIds = [];
+  buildEquipGroups().forEach(g => g.items.forEach(it => equipIds.push(it.id)));
+  (state.custom.equip || []).forEach((_, idx) => equipIds.push(`equip_c_${idx}`));
 
-        els.modeBadge.className = "badge " + (isRun ? "badge-run" : "badge-calc");
-        els.inputLockTag.style.color = isRun ? "var(--accent-run)" : "var(--accent-calc)";
-        updateModeTexts();
+  const countDone = arr => arr.filter(id => isItemResolved(id)).length;
+  const cats = ['tools', 'consumables', 'ppe', 'vehicle'].map(c => {
+    const ids = getCategoryItems(c).map(i => i.id);
+    return { done: countDone(ids), total: ids.length };
+  });
 
-        const lockables = [
-          els.volFluid,
-          els.volNominalSize,
-          els.volDiameter,
-          els.volDiameterUnit,
-          els.volWallThickness,
-          els.volWallUnit,
-          els.volPipeLength,
-          els.volPipeLengthUnit,
-          els.volGasZ,
-          els.volPressure,
-          els.volPressureUnit,
-          els.volPressureRef,
-          els.volFlow,
-          els.volFlowUnit,
-          els.volTemp,
-          els.volTempUnit
-        ];
-        for (let i = 0; i < lockables.length; i += 1) {
-          lockables[i].disabled = isRun;
-        }
+  return [
+    null,
+    { done: countDone(equipIds), total: equipIds.length },
+    cats[0],
+    cats[1],
+    cats[2],
+    cats[3],
+    null
+  ];
+}
 
-        els.btnResetCalc.disabled = isRun;
+function applyThemeAndLang() {
+  document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+  const themeColors = { dark: '#0d1117', light: '#f4f6f8', amber: '#0c0904' };
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', themeColors[state.theme] || '#0d1117');
+  const dict = I18N[state.lang] || I18N.es;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.getElementById('cfgLang').value = state.lang;
+  document.getElementById('cfgTheme').value = state.theme;
+}
 
-        if (isRun) {
-          applyValuesToVolumeInputs(getRunSnapshot());
-        } else {
-          applyValuesToVolumeInputs(state.calcDraft);
-        }
-      }
+function renderTabs() {
+  const nav = document.getElementById('tabsNav');
+  const dict = I18N[state.lang] || I18N.es;
+  const counts = getTabCounts();
+  nav.innerHTML = dict.tabs.map((label, idx) => {
+    const c = counts[idx];
+    const pill = c ? `<span class="tab-pill">${c.done}/${c.total}</span>` : '';
+    const active = state.activeTab === idx ? 'active' : '';
+    return `<button type="button" class="tab-btn ${active}" data-tab="${idx}">${label}${pill}</button>`;
+  }).join('');
 
-      /* =======================================================================
-         CÁLCULO HIDRÁULICO Y CÁLCULO INVERSO
-         ======================================================================= */
-      function clearResults(t, geomErrorMsg) {
-        els.resVelMs.textContent = "-- m/s";
-        els.resVelKmh.textContent = "-- km/h";
-        els.resFlowActual.textContent = "-- m³/h";
-        els.resArea.textContent = `${t.areaPrefix}: -- m²`;
-        els.resPipeVol.textContent = "-- m³";
-        els.resVolDay.textContent = "1 h: -- m³ · 24 h: -- m³";
-        els.resTransitTime.textContent = "-- h";
-        els.resTransitDetail.textContent = `HH:MM: -- · ${t.daysLabel}: --`;
-        els.resReqActual.textContent = "-- m³/h";
-        els.resReqActualDay.textContent = "24 h: -- m³";
-        els.resReqInput.textContent = "-- m³/h";
-        els.resTargetTransit.textContent = "-- h";
-        els.resTargetTransitSub.textContent = "HH:MM: --";
-        if (geomErrorMsg) {
-          els.pipeGeomSummary.textContent = geomErrorMsg;
-          els.pipeGeomSummary.classList.add("warn-geom");
-        }
-      }
+  nav.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-tab'));
+      switchTab(idx);
+    });
+  });
 
-      function renderCalculation() {
-        const t = I18N[state.lang];
-        const fluid = els.volFluid.value;
-        const nomVal = els.volNominalSize.value;
-        const isManual = nomVal === "manual";
+  document.querySelectorAll('.tab-panel').forEach((panel, idx) => {
+    panel.classList.toggle('active', idx === state.activeTab);
+  });
+}
 
-        els.wallRow.classList.toggle("hidden", isManual);
-        els.gasZRow.classList.toggle("hidden", fluid !== "gas");
-        updateDiameterFieldState();
+function switchTab(idx) {
+  state.activeTab = idx;
+  saveState();
+  renderTabs();
+  if (idx === 6) renderSummaryBreakdown();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-        let dMeters = 0;
+function renderDucts() {
+  const container = document.getElementById('ductsList');
+  container.innerHTML = state.ducts.map((d, idx) => `
+    <div class="duct-row">
+      <div class="duct-row-grid">
+        <input type="text" value="${escapeHtml(d.name)}" placeholder="Nombre ducto / tramo" data-duct-name="${idx}">
+        <select data-duct-diam="${idx}">
+          ${DIAMETERS.map(dia => `<option value="${dia}" ${d.diam === dia ? 'selected' : ''}>${dia}</option>`).join('')}
+        </select>
+        <div class="stepper">
+          <button type="button" data-run-dec="${idx}">-</button>
+          <span>${d.runs}</span>
+          <button type="button" data-run-inc="${idx}">+</button>
+        </div>
+        ${state.ducts.length > 1 ? `<button type="button" class="btn btn-danger" data-duct-del="${idx}">✕</button>` : '<span></span>'}
+      </div>
+    </div>
+  `).join('');
 
-        if (!isManual) {
-          const std = getPipeStandard(nomVal);
-          const odMm = std.odMm;
-          const dUnit = els.volDiameterUnit.value;
-          const formattedOd = fromMeters(odMm / 1000, dUnit).toFixed(dUnit === "in" ? 3 : 2);
-          if (els.volDiameter.value !== formattedOd) {
-            els.volDiameter.value = formattedOd;
-          }
-          els.nomMmReadout.textContent = `OD: ${odMm.toFixed(2)} mm (${std.odIn.toFixed(3)}")`;
-
-          const wtRaw = Math.max(0, parseNum(els.volWallThickness.value, 0));
-          const wtMm = els.volWallUnit.value === "in" ? wtRaw * 25.4 : wtRaw;
-          const idMm = odMm - 2 * wtMm;
-
-          if (idMm <= 0) {
-            clearResults(
-              t,
-              `${t.invalidGeomWarn} (OD: ${odMm.toFixed(2)} mm, 2·WT: ${(2 * wtMm).toFixed(2)} mm)`
-            );
-            return;
-          }
-
-          dMeters = idMm / 1000;
-          els.pipeGeomSummary.classList.remove("warn-geom");
-          els.pipeGeomSummary.textContent =
-            `NPS ${std.nps}" | OD: ${odMm.toFixed(2)} mm (${std.odIn.toFixed(3)}") | WT: ${wtMm.toFixed(2)} mm | ID: ${idMm.toFixed(2)} mm`;
-        } else {
-          const rawDiam = Math.max(0, parseNum(els.volDiameter.value, 0));
-          dMeters = toMeters(rawDiam, els.volDiameterUnit.value);
-          const idMm = dMeters * 1000;
-          els.nomMmReadout.textContent = `ID: ${idMm.toFixed(2)} mm`;
-          els.pipeGeomSummary.classList.remove("warn-geom");
-          els.pipeGeomSummary.textContent =
-            `${t.optManual} ID: ${idMm.toFixed(2)} mm (${(idMm / 25.4).toFixed(2)} in)`;
-        }
-
-        const lengthMeters = Math.max(
-          0,
-          toLengthMeters(parseNum(els.volPipeLength.value, 0), els.volPipeLengthUnit.value)
-        );
-        const pRaw = parseNum(els.volPressure.value, 0);
-        const pBarAbs = toBarAbs(pRaw, els.volPressureUnit.value, els.volPressureRef.value);
-        const qInputM3h = Math.max(0, toM3PerHour(parseNum(els.volFlow.value, 0), els.volFlowUnit.value));
-        const tKelvin = Math.max(1, toKelvin(parseNum(els.volTemp.value, 0), els.volTempUnit.value));
-        const zFactor = Math.min(1.5, Math.max(0.2, parseNum(els.volGasZ.value, 0.9)));
-
-        if (dMeters <= 0 || (fluid === "gas" && pBarAbs <= 0.01)) {
-          clearResults(t, fluid === "gas" && pBarAbs <= 0.01 ? t.invalidPressWarn : null);
-          return;
-        }
-
-        const areaM2 = Math.PI * Math.pow(dMeters / 2, 2);
-        const pipeVolM3 = areaM2 * lengthMeters;
-
-        let qActualM3h = qInputM3h;
-        if (fluid === "gas") {
-          qActualM3h = qInputM3h * (STD_PRESSURE_BAR / pBarAbs) * (tKelvin / STD_TEMP_K) * zFactor;
-        }
-
-        const qActualM3s = qActualM3h / 3600;
-        const velMs = qActualM3s / areaM2;
-        const velKmh = velMs * 3.6;
-        const transitHours = velKmh > 0 ? (lengthMeters / 1000) / velKmh : 0;
-        const transitFmt = formatDuration(transitHours, t.daysLabel);
-
-        els.resVelMs.textContent = `${velMs.toFixed(2)} m/s`;
-        els.resVelKmh.textContent = `${velKmh.toFixed(2)} km/h`;
-        els.resFlowActual.textContent = `${qActualM3h.toFixed(1)} m³/h`;
-        els.resArea.textContent = `${t.areaPrefix}: ${areaM2.toFixed(4)} m²`;
-        els.resPipeVol.textContent = `${pipeVolM3.toFixed(0)} m³`;
-        els.resVolDay.textContent = `1 h: ${qActualM3h.toFixed(0)} m³ · 24 h: ${(qActualM3h * 24).toFixed(0)} m³`;
-        els.resTransitTime.textContent = transitFmt.main;
-        els.resTransitDetail.textContent = transitFmt.sub;
-
-        const targetRaw = Math.max(0, parseNum(els.targetVel.value, 0));
-        const targetVelMs = els.targetVelUnit.value === "kmh" ? targetRaw / 3.6 : targetRaw;
-        const targetVelKmh = targetVelMs * 3.6;
-        const reqActualM3h = targetVelMs * areaM2 * 3600;
-
-        let reqInputM3h = reqActualM3h;
-        if (fluid === "gas") {
-          reqInputM3h = reqActualM3h / ((STD_PRESSURE_BAR / pBarAbs) * (tKelvin / STD_TEMP_K) * zFactor);
-        }
-
-        const targetTransitHours = targetVelKmh > 0 ? (lengthMeters / 1000) / targetVelKmh : 0;
-        const targetTransitFmt = formatDuration(targetTransitHours, t.daysLabel);
-
-        els.resReqActual.textContent = `${reqActualM3h.toFixed(1)} m³/h`;
-        els.resReqActualDay.textContent = `24 h: ${(reqActualM3h * 24).toFixed(0)} m³`;
-        els.resReqInput.textContent = `${reqInputM3h.toFixed(0)} m³/h`;
-        els.resTargetTransit.textContent = targetTransitFmt.main;
-        els.resTargetTransitSub.textContent = targetTransitFmt.sub.split(" · ")[0];
-
-        if (state.mode === "calc" && !isHydrating) {
-          readVolumeInputsToCalcDraft();
-        }
-      }
-
-      function updateAndPersist() {
-        if (isHydrating) return;
-        renderCalculation();
+  container.querySelectorAll('[data-duct-name]').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const i = Number(e.target.getAttribute('data-duct-name'));
+      state.ducts[i].name = e.target.value;
+      saveState();
+    });
+  });
+  container.querySelectorAll('[data-duct-diam]').forEach(sel => {
+    sel.addEventListener('change', e => {
+      const i = Number(e.target.getAttribute('data-duct-diam'));
+      state.ducts[i].diam = e.target.value;
+      saveState();
+      renderDuctsSummary();
+      renderEquipTab();
+      updateProgress();
+    });
+  });
+  container.querySelectorAll('[data-run-dec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-run-dec'));
+      if (state.ducts[i].runs > 1) {
+        state.ducts[i].runs--;
         saveState();
+        renderDucts();
       }
+    });
+  });
+  container.querySelectorAll('[data-run-inc]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-run-inc'));
+      state.ducts[i].runs++;
+      saveState();
+      renderDucts();
+    });
+  });
+  container.querySelectorAll('[data-duct-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.getAttribute('data-duct-del'));
+      state.ducts.splice(i, 1);
+      saveState();
+      renderDucts();
+      renderEquipTab();
+      updateProgress();
+    });
+  });
+  renderDuctsSummary();
+}
 
-      /* =======================================================================
-         EVENT LISTENERS
-         ======================================================================= */
-      function bindEvents() {
-        els.volDiameterUnit.addEventListener("change", () => {
-          const newUnit = els.volDiameterUnit.value;
-          const oldUnit = prevUnits.diameterUnit;
-          if (newUnit !== oldUnit) {
-            const meters = toMeters(parseNum(els.volDiameter.value, 0), oldUnit);
-            els.volDiameter.value = fromMeters(meters, newUnit).toFixed(newUnit === "in" ? 3 : 2);
-            prevUnits.diameterUnit = newUnit;
-          }
-          updateAndPersist();
-        });
+function renderDuctsSummary() {
+  const dict = I18N[state.lang] || I18N.es;
+  const totalRuns = state.ducts.reduce((acc, d) => acc + (Number(d.runs) || 0), 0);
+  const diams = getActiveDiameters().join(' • ') || '-';
+  document.getElementById('ductsSummary').innerHTML = `
+    <span>${dict.totalRuns} <strong>${totalRuns}</strong></span>
+    <span>${dict.activeDiams} <strong>${diams}</strong></span>
+  `;
+}
 
-        els.volWallUnit.addEventListener("change", () => {
-          const newUnit = els.volWallUnit.value;
-          const oldUnit = prevUnits.wallUnit;
-          if (newUnit !== oldUnit) {
-            const meters = toMeters(parseNum(els.volWallThickness.value, 0), oldUnit);
-            els.volWallThickness.value = fromMeters(meters, newUnit).toFixed(newUnit === "in" ? 3 : 2);
-            prevUnits.wallUnit = newUnit;
-          }
-          updateAndPersist();
-        });
+function renderModules() {
+  const wrap = document.getElementById('moduleChips');
+  wrap.innerHTML = MODULES_DEF.map(m => {
+    const on = !!state.modules[m.id];
+    return `<div class="chip-toggle ${on ? 'on' : ''}" data-mod="${m.id}">
+      <span>${on ? '☑' : '☐'}</span>
+      <span>${m.label}</span>
+    </div>`;
+  }).join('');
 
-        els.volPipeLengthUnit.addEventListener("change", () => {
-          const newUnit = els.volPipeLengthUnit.value;
-          const oldUnit = prevUnits.pipeLengthUnit;
-          if (newUnit !== oldUnit) {
-            const meters = toLengthMeters(parseNum(els.volPipeLength.value, 0), oldUnit);
-            els.volPipeLength.value = (newUnit === "km" ? meters / 1000 : meters).toFixed(
-              newUnit === "km" ? 2 : 0
-            );
-            prevUnits.pipeLengthUnit = newUnit;
-          }
-          updateAndPersist();
-        });
+  wrap.querySelectorAll('[data-mod]').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-mod');
+      state.modules[id] = !state.modules[id];
+      saveState();
+      renderModules();
+      renderEquipTab();
+      updateProgress();
+    });
+  });
+}
 
-        els.volPressureUnit.addEventListener("change", () => {
-          const newUnit = els.volPressureUnit.value;
-          const oldUnit = prevUnits.pressureUnit;
-          if (newUnit !== oldUnit) {
-            const barVal = toBar(parseNum(els.volPressure.value, 0), oldUnit);
-            els.volPressure.value = fromBar(barVal, newUnit).toFixed(newUnit === "psi" ? 1 : 2);
-            prevUnits.pressureUnit = newUnit;
-          }
-          updateAndPersist();
-        });
+function renderCheckRow(item, catKey) {
+  const isNa = !!(state.na && state.na[item.id]);
+  const done = !isNa && !!state.checked[item.id];
+  const note = state.notes[item.id] || '';
+  const cls = isNa ? 'na' : (done ? 'done' : '');
+  const boxMark = isNa ? 'N/A' : (done ? '✓' : '');
+  const delAttr = item.isCustom
+    ? (item.customGroupKey
+        ? `data-del-eqgroup="${escapeHtml(item.customGroupKey)}:${item.customIdx}"`
+        : `data-del-custom="${catKey}:${item.customIdx}"`)
+    : '';
+  return `
+    <div class="check-item ${cls}">
+      <div class="check-box" data-toggle="${escapeHtml(item.id)}">${boxMark}</div>
+      <div class="check-body" data-toggle="${escapeHtml(item.id)}">
+        <div class="check-title">${escapeHtml(item.text)}${isNa ? '<span class="na-tag">N/A</span>' : ''}</div>
+        ${note ? `<div class="check-meta">📝 ${escapeHtml(note)}</div>` : ''}
+      </div>
+      <div class="item-actions">
+        <button type="button" class="icon-btn ${isNa ? 'na-active' : ''}" title="No Aplica (N/A)" data-na="${escapeHtml(item.id)}">N/A</button>
+        <button type="button" class="icon-btn" title="Editar ítem" data-edit="${escapeHtml(item.id)}" data-text="${escapeHtml(item.text)}">✏️</button>
+        <button type="button" class="icon-btn" title="Nota / Cantidad" data-note="${escapeHtml(item.id)}">💬</button>
+        ${item.isCustom ? `<button type="button" class="icon-btn" title="Eliminar" ${delAttr}>🗑️</button>` : ''}
+      </div>
+    </div>
+  `;
+}
 
-        els.volFlowUnit.addEventListener("change", () => {
-          const newUnit = els.volFlowUnit.value;
-          const oldUnit = prevUnits.flowUnit;
-          if (newUnit !== oldUnit) {
-            const m3h = toM3PerHour(parseNum(els.volFlow.value, 0), oldUnit);
-            els.volFlow.value = (newUnit === "m3d" ? m3h * 24 : m3h).toFixed(0);
-            prevUnits.flowUnit = newUnit;
-          }
-          updateAndPersist();
-        });
-
-        els.volTempUnit.addEventListener("change", () => {
-          const newUnit = els.volTempUnit.value;
-          const oldUnit = prevUnits.tempUnit;
-          if (newUnit !== oldUnit) {
-            const k = toKelvin(parseNum(els.volTemp.value, 0), oldUnit);
-            els.volTemp.value = (newUnit === "K" ? k : k - 273.15).toFixed(2);
-            prevUnits.tempUnit = newUnit;
-          }
-          updateAndPersist();
-        });
-
-        els.targetVelUnit.addEventListener("change", () => {
-          const newUnit = els.targetVelUnit.value;
-          const oldUnit = prevUnits.targetVelUnit;
-          if (newUnit !== oldUnit) {
-            const raw = parseNum(els.targetVel.value, 0);
-            const ms = oldUnit === "kmh" ? raw / 3.6 : raw;
-            els.targetVel.value = (newUnit === "kmh" ? ms * 3.6 : ms).toFixed(2);
-            prevUnits.targetVelUnit = newUnit;
-          }
-          updateAndPersist();
-        });
-
-        els.volNominalSize.addEventListener("change", () => {
-          if (els.volNominalSize.value !== "manual") {
-            const std = getPipeStandard(els.volNominalSize.value);
-            const odMeters = std.odMm / 1000;
-            els.volDiameter.value = fromMeters(odMeters, els.volDiameterUnit.value).toFixed(
-              els.volDiameterUnit.value === "in" ? 3 : 2
-            );
-          } else {
-            const wtRaw = Math.max(0, parseNum(els.volWallThickness.value, 0));
-            const wtMeters = els.volWallUnit.value === "in" ? wtRaw * 0.0254 : wtRaw / 1000;
-            const odMeters = toMeters(parseNum(els.volDiameter.value, 355.6), els.volDiameterUnit.value);
-            const idMeters = Math.max(0.01, odMeters - 2 * wtMeters);
-            els.volDiameter.value = fromMeters(idMeters, els.volDiameterUnit.value).toFixed(
-              els.volDiameterUnit.value === "in" ? 3 : 2
-            );
-          }
-          updateAndPersist();
-        });
-
-        els.tabVolumes.addEventListener("click", () => {
-          els.tabVolumes.classList.add("active");
-          els.tabRunData.classList.remove("active");
-          els.panelVolumes.classList.remove("hidden");
-          els.panelRunData.classList.add("hidden");
-        });
-
-        els.tabRunData.addEventListener("click", () => {
-          els.tabRunData.classList.add("active");
-          els.tabVolumes.classList.remove("active");
-          els.panelRunData.classList.remove("hidden");
-          els.panelVolumes.classList.add("hidden");
-        });
-
-        els.btnModeRun.addEventListener("click", () => {
-          if (state.mode === "calc") readVolumeInputsToCalcDraft();
-          applyModeState("run");
-          updateAndPersist();
-        });
-
-        els.btnModeCalc.addEventListener("click", () => {
-          applyModeState("calc");
-          updateAndPersist();
-        });
-
-        els.btnCopyFromRun.addEventListener("click", () => {
-          state.calcDraft = { ...getRunSnapshot() };
-          if (state.mode === "calc") {
-            applyValuesToVolumeInputs(state.calcDraft);
-          }
-          updateAndPersist();
-        });
-
-        els.btnResetCalc.addEventListener("click", () => {
-          state.calcDraft = { ...DEFAULT_CALC };
-          if (state.mode === "calc") {
-            applyValuesToVolumeInputs(state.calcDraft);
-          }
-          updateAndPersist();
-        });
-
-        const simInputs = [
-          els.volFluid,
-          els.volDiameter,
-          els.volWallThickness,
-          els.volPipeLength,
-          els.volGasZ,
-          els.volPressure,
-          els.volPressureRef,
-          els.volFlow,
-          els.volTemp,
-          els.targetVel
-        ];
-        for (let i = 0; i < simInputs.length; i += 1) {
-          simInputs[i].addEventListener("input", updateAndPersist);
-          simInputs[i].addEventListener("change", updateAndPersist);
-        }
-
-        const runInputs = [
-          els.runNominalIn,
-          els.runWtMm,
-          els.runLengthKm,
-          els.runFluid,
-          els.runGasZ,
-          els.runPressure,
-          els.runPressureRef,
-          els.runFlow,
-          els.runTemp
-        ];
-        for (let i = 0; i < runInputs.length; i += 1) {
-          const onRunChange = () => {
-            syncRunGeometryFields();
-            if (state.mode === "run") {
-              applyValuesToVolumeInputs(getRunSnapshot());
-              renderCalculation();
-            }
-            saveState();
-          };
-          runInputs[i].addEventListener("input", onRunChange);
-          runInputs[i].addEventListener("change", onRunChange);
-        }
-
-        document.querySelectorAll(".lang-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const nextLang = btn.dataset.lang;
-            if (!I18N[nextLang]) return;
-            state.lang = nextLang;
-            applyLanguageTexts();
-            updateAndPersist();
-          });
-        });
-
-        els.btnThemeToggle.addEventListener("click", () => {
-          applyTheme(state.theme === "dark" ? "light" : "dark");
-          saveState();
-        });
-
-        window.addEventListener("beforeinstallprompt", (event) => {
-          event.preventDefault();
-          deferredInstallPrompt = event;
-          updateInstallHelperUi();
-        });
-
-        window.addEventListener("appinstalled", () => {
-          deferredInstallPrompt = null;
-          updateInstallHelperUi();
-        });
-
-        els.btnInstallApp.addEventListener("click", async () => {
-          if (!deferredInstallPrompt) {
-            updateInstallHelperUi();
-            return;
-          }
-          try {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-          } catch (e) {
-            // Ignorar si el usuario cierra o cancela el diálogo
-          } finally {
-            deferredInstallPrompt = null;
-            updateInstallHelperUi();
-          }
-        });
-
-        els.btnInstallGuide.addEventListener("click", () => {
-          const t = I18N[state.lang];
-          if (isIosDevice()) {
-            els.installHint.textContent = t.guideIos;
-          } else if (/Android/i.test(window.navigator.userAgent || "")) {
-            els.installHint.textContent = t.guideAndroid;
-          } else {
-            els.installHint.textContent = t.guideDesktop;
-          }
-        });
-      }
-
-      /* =======================================================================
-         INICIALIZACIÓN SÍNCRONA Y SEGURA
-         ======================================================================= */
-      function initApp() {
-        isHydrating = true;
-        try {
-          loadState();
-          applyLanguageTexts();
-          applyRunDataToInputs();
-          applyModeState(state.mode);
-        } finally {
-          isHydrating = false;
-        }
-        registerDynamicManifest();
-        registerSafeServiceWorker();
-        updateInstallHelperUi();
-        bindEvents();
-        renderCalculation();
-        saveState();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initApp, { once: true });
+function bindCheckListEvents(container) {
+  container.querySelectorAll('[data-toggle]').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-toggle');
+      if (state.na && state.na[id]) {
+        delete state.na[id];
+        state.checked[id] = true;
       } else {
-        initApp();
+        state.checked[id] = !state.checked[id];
       }
-    })();
-  </script>
+      saveState();
+      renderAllLists();
+      updateProgress();
+    });
+  });
+  container.querySelectorAll('[data-na]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-na');
+      if (!state.na) state.na = {};
+      if (state.na[id]) {
+        delete state.na[id];
+      } else {
+        state.na[id] = true;
+        delete state.checked[id];
+      }
+      saveState();
+      renderAllLists();
+      updateProgress();
+    });
+  });
+  container.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-edit');
+      const currentText = getItemText(id, btn.getAttribute('data-text') || '');
+      const next = prompt('Modificar ítem:', currentText);
+      if (next !== null && next.trim()) {
+        if (!state.edits) state.edits = {};
+        state.edits[id] = next.trim();
+        saveState();
+        renderAllLists();
+      }
+    });
+  });
+  container.querySelectorAll('[data-note]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-note');
+      const current = state.notes[id] || '';
+      const next = prompt('Nota, cantidad o N° de serie:', current);
+      if (next !== null) {
+        if (next.trim()) state.notes[id] = next.trim();
+        else delete state.notes[id];
+        saveState();
+        renderAllLists();
+      }
+    });
+  });
+  container.querySelectorAll('[data-del-custom]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [cat, idxStr] = btn.getAttribute('data-del-custom').split(':');
+      state.custom[cat].splice(Number(idxStr), 1);
+      saveState();
+      renderAllLists();
+      updateProgress();
+    });
+  });
+  container.querySelectorAll('[data-del-eqgroup]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [gKey, idxStr] = btn.getAttribute('data-del-eqgroup').split(':');
+      if (state.custom.equipGroups && state.custom.equipGroups[gKey]) {
+        state.custom.equipGroups[gKey].splice(Number(idxStr), 1);
+        saveState();
+        renderAllLists();
+        updateProgress();
+      }
+    });
+  });
+}
+
+function renderEquipTab() {
+  const dict = I18N[state.lang] || I18N.es;
+  const groups = buildEquipGroups();
+  const customEquip = (state.custom.equip || []).map((text, idx) => {
+    const id = `equip_c_${idx}`;
+    return { id, text: getItemText(id, text), isCustom: true, customIdx: idx };
+  });
+
+  const container = document.getElementById('equipContainer');
+  let html = groups.map(g => `
+    <div class="card">
+      <h2 class="card-title">${escapeHtml(g.title)}</h2>
+      ${g.items.map(it => renderCheckRow(it, 'equip')).join('')}
+      <div class="add-row">
+        <input type="text" id="add-eqg-${escapeHtml(g.key)}-inp" placeholder="${dict.addPlaceholder}">
+        <button type="button" class="btn btn-accent" data-add-eqg="${escapeHtml(g.key)}">${dict.btnAdd}</button>
+      </div>
+    </div>
+  `).join('');
+
+  html += `
+    <div class="card">
+      <h2 class="card-title">Equipos Adicionales de Campaña</h2>
+      ${customEquip.map(it => renderCheckRow(it, 'equip')).join('')}
+      <div class="add-row">
+        <input type="text" id="add-equip-inp" placeholder="${dict.addPlaceholder}">
+        <button type="button" class="btn btn-accent" id="add-equip-btn">${dict.btnAdd}</button>
+      </div>
+    </div>
+  `;
+  container.innerHTML = html;
+  bindCheckListEvents(container);
+
+  container.querySelectorAll('[data-add-eqg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const gKey = btn.getAttribute('data-add-eqg');
+      const inp = document.getElementById(`add-eqg-${gKey}-inp`);
+      if (inp && inp.value.trim()) {
+        if (!state.custom.equipGroups) state.custom.equipGroups = {};
+        if (!state.custom.equipGroups[gKey]) state.custom.equipGroups[gKey] = [];
+        state.custom.equipGroups[gKey].push(inp.value.trim());
+        inp.value = '';
+        saveState();
+        renderEquipTab();
+        updateProgress();
+      }
+    });
+  });
+
+  document.getElementById('add-equip-btn').addEventListener('click', () => {
+    const inp = document.getElementById('add-equip-inp');
+    if (inp.value.trim()) {
+      state.custom.equip.push(inp.value.trim());
+      inp.value = '';
+      saveState();
+      renderEquipTab();
+      updateProgress();
+    }
+  });
+}
+
+function renderCategoryCard(catKey, titleText) {
+  const dict = I18N[state.lang] || I18N.es;
+  const items = getCategoryItems(catKey);
+  const el = document.getElementById(`cat-${catKey}`);
+  el.innerHTML = `
+    <h2 class="card-title">${titleText}</h2>
+    ${items.map(it => renderCheckRow(it, catKey)).join('')}
+    <div class="add-row">
+      <input type="text" id="add-${catKey}-inp" placeholder="${dict.addPlaceholder}">
+      <button type="button" class="btn btn-accent" id="add-${catKey}-btn">${dict.btnAdd}</button>
+    </div>
+  `;
+  bindCheckListEvents(el);
+  document.getElementById(`add-${catKey}-btn`).addEventListener('click', () => {
+    const inp = document.getElementById(`add-${catKey}-inp`);
+    if (inp.value.trim()) {
+      state.custom[catKey].push(inp.value.trim());
+      inp.value = '';
+      saveState();
+      renderCategoryCard(catKey, titleText);
+      updateProgress();
+    }
+  });
+}
+
+function renderAllLists() {
+  const dict = I18N[state.lang] || I18N.es;
+  renderEquipTab();
+  renderCategoryCard('tools', dict.tabs[2]);
+  renderCategoryCard('consumables', dict.tabs[3]);
+  renderCategoryCard('ppe', dict.tabs[4]);
+  renderCategoryCard('vehicle', dict.tabs[5]);
+}
+
+function updateProgress() {
+  const ids = getAllCheckableIds();
+  const total = ids.length;
+  const done = ids.filter(id => isItemResolved(id)).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progCount').textContent = `${done} / ${total}`;
+  document.getElementById('progPct').textContent = `${pct}%`;
+  document.getElementById('progFill').style.width = `${pct}%`;
+  renderTabs();
+  if (state.activeTab === 6) renderSummaryBreakdown();
+}
+
+function renderSummaryBreakdown() {
+  const dict = I18N[state.lang] || I18N.es;
+  const counts = getTabCounts();
+  const rows = [1, 2, 3, 4, 5].map(idx => {
+    const c = counts[idx];
+    const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;
+    return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.86rem;">
+      <span>${dict.tabs[idx]}</span>
+      <strong>${c.done} / ${c.total} (${pct}%)</strong>
+    </div>`;
+  }).join('');
+  document.getElementById('summaryBreakdown').innerHTML = rows;
+}
+
+function buildReportText() {
+  const op = state.op;
+  const lines = [
+    `*ILI FIELD CHECKLIST v1.3.1*`,
+    `Cliente: ${op.client || '-'} | Locación: ${op.location || '-'}`,
+    `Fecha: ${op.date || '-'} | Móvil: ${op.crew || '-'}`,
+    `Armado por: ${op.assembler || '-'} | Controló: ${op.controller || '-'}`,
+    ``,
+    `*DUCTOS Y CORRIDAS:*`
+  ];
+  state.ducts.forEach(d => {
+    lines.push(`• ${d.name || 'Ducto'} (${d.diam}) — ${d.runs} corrida(s)`);
+  });
+
+  const appendSection = (title, items) => {
+    lines.push(``, `*${title.toUpperCase()}:*`);
+    items.forEach(it => {
+      const isNa = !!(state.na && state.na[it.id]);
+      const mark = isNa ? '➖ [N/A]' : (state.checked[it.id] ? '✅' : '⏳');
+      const note = state.notes[it.id] ? ` [${state.notes[it.id]}]` : '';
+      lines.push(`${mark} ${it.text}${note}`);
+    });
+  };
+
+  buildEquipGroups().forEach(g => appendSection(g.title, g.items));
+  if (state.custom.equip.length) {
+    appendSection('Equipos Adicionales', state.custom.equip.map((t, i) => {
+      const id = `equip_c_${i}`;
+      return { id, text: getItemText(id, t) };
+    }));
+  }
+  appendSection('Herramientas Manuales', getCategoryItems('tools'));
+  appendSection('Consumibles', getCategoryItems('consumables'));
+  appendSection('EPP y Seguridad', getCategoryItems('ppe'));
+  appendSection('Vehículo', getCategoryItems('vehicle'));
+
+  return lines.join('\n');
+}
+
+function preparePrintView() {
+  const op = state.op;
+  const ductsHtml = state.ducts.map(d => `${escapeHtml(d.name || 'Ducto')} (${d.diam} — ${d.runs} corridas)`).join(' | ');
+  document.getElementById('printHeader').innerHTML = `
+    <h2 style="margin:0 0 6px;">ILI FIELD CHECKLIST v1.3.1 — CONTROL PRE-CAMPAÑA</h2>
+    <div style="font-size:0.85rem;">
+      <strong>Cliente:</strong> ${escapeHtml(op.client || '-')} &nbsp;|&nbsp;
+      <strong>Locación:</strong> ${escapeHtml(op.location || '-')} &nbsp;|&nbsp;
+      <strong>Fecha:</strong> ${escapeHtml(op.date || '-')} &nbsp;|&nbsp;
+      <strong>Móvil:</strong> ${escapeHtml(op.crew || '-')}
+    </div>
+    <div style="font-size:0.85rem;margin-top:4px;">
+      <strong>Ductos:</strong> ${ductsHtml}
+    </div>
+  `;
+  document.getElementById('printSigns').innerHTML = `
+    <div class="sign-line">Responsable de Armado<br><strong>${escapeHtml(op.assembler || '______________________')}</strong></div>
+    <div class="sign-line">Controlador del Checklist<br><strong>${escapeHtml(op.controller || '______________________')}</strong></div>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+// Bindings iniciales
+function init() {
+  ['Client', 'Location', 'Date', 'Crew', 'Assembler', 'Controller'].forEach(key => {
+    const kLow = key.toLowerCase();
+    const el = document.getElementById(`op${key}`);
+    el.value = state.op[kLow] || '';
+    el.addEventListener('input', e => {
+      state.op[kLow] = e.target.value;
+      saveState();
+    });
+  });
+
+  document.getElementById('addDuctBtn').addEventListener('click', () => {
+    state.ducts.push({ id: 'd' + Date.now(), name: `Ducto ${state.ducts.length + 1}`, diam: '12"', runs: 1 });
+    saveState();
+    renderDucts();
+    renderEquipTab();
+    updateProgress();
+  });
+
+  document.getElementById('cfgLang').addEventListener('change', e => {
+    state.lang = e.target.value;
+    saveState();
+    applyThemeAndLang();
+    renderDuctsSummary();
+    renderAllLists();
+    renderTabs();
+  });
+
+  document.getElementById('cfgTheme').addEventListener('change', e => {
+    state.theme = e.target.value;
+    saveState();
+    applyThemeAndLang();
+  });
+
+  document.getElementById('btnUncheckAll').addEventListener('click', () => {
+    if (confirm('¿Destildar todos los ítems para iniciar una nueva campaña?')) {
+      state.checked = {};
+      state.na = {};
+      saveState();
+      renderAllLists();
+      updateProgress();
+    }
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `ili_checklist_${state.op.date || 'backup'}.json`;
+    a.click();
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('importFile').click();
+  });
+
+  document.getElementById('importFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        state = Object.assign(createDefaultState(), JSON.parse(ev.target.result));
+        saveState();
+        init();
+      } catch (err) {
+        alert('Archivo JSON inválido.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btnResetFactory').addEventListener('click', () => {
+    if (confirm('¿Restaurar toda la app a sus valores y listas originales?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      init();
+    }
+  });
+
+  document.getElementById('btnWhatsapp').addEventListener('click', () => {
+    const dict = I18N[state.lang] || I18N.es;
+    const text = buildReportText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => alert(dict.copiedWa)).catch(() => prompt('Copiá el reporte:', text));
+    } else {
+      prompt('Copiá el reporte:', text);
+    }
+  });
+
+  document.getElementById('btnPrint').addEventListener('click', () => {
+    preparePrintView();
+    window.print();
+  });
+
+  applyThemeAndLang();
+  renderDucts();
+  renderModules();
+  renderAllLists();
+  updateProgress();
+}
+
+init();
+</script>
 </body>
 </html>
